@@ -260,5 +260,23 @@
       "$value": "{space.2}",
       "$type": "dimension"
     }
+  },
+  "attached-card": {
+    "hinge": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "image": {
+      "$value": "{size.64}",
+      "$type": "dimension"
+    },
+    "sign": {
+      "$value": "{size.24}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.3}",
+      "$type": "dimension"
+    }
   }
 }
