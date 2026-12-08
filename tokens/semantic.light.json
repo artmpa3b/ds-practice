@@ -87,6 +87,10 @@
         "$value": "{color.gray.0}",
         "$type": "color"
       },
+      "on-neutral-accent": {
+        "$value": "{color.yellow.500}",
+        "$type": "color"
+      },
       "disabled": {
         "$value": "{color.gray.400}",
         "$type": "color"
