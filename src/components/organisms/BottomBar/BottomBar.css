@@ -1,0 +1,82 @@
+.ds-bottom-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  color: var(--ds-color-text-on-neutral);
+  background: var(--ds-color-background-neutral);
+}
+
+.ds-bottom-bar__list {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.ds-bottom-bar__item {
+  flex: 1 0 auto;
+}
+
+.ds-bottom-bar__item + .ds-bottom-bar__item {
+  border-left: 1px solid var(--ds-color-background-neutral-hover);
+}
+
+.ds-bottom-bar__button {
+  display: flex;
+  gap: var(--ds-bottom-bar-gap);
+  align-items: center;
+  width: 100%;
+  height: var(--ds-bottom-bar-height);
+  padding: 0 var(--ds-bottom-bar-padding-x);
+  font: var(--ds-typography-compact-bold);
+  color: inherit;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-bottom-bar__count {
+  color: var(--ds-color-text-on-neutral-accent);
+}
+
+.ds-bottom-bar__caret {
+  margin-left: auto;
+}
+
+.ds-bottom-bar__button:hover,
+.ds-bottom-bar__button[data-state='hover'],
+.ds-bottom-bar__button[aria-expanded='true'] {
+  background: var(--ds-color-background-neutral-hover);
+}
+
+/* The ring takes the text colour, so it shows on the dark bar and on the yellow button. */
+.ds-bottom-bar__button:focus-visible,
+.ds-bottom-bar__button[data-state='focus'],
+.ds-bottom-bar__top:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -6px;
+}
+
+.ds-bottom-bar__top {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--ds-bottom-bar-height);
+  height: var(--ds-bottom-bar-height);
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-background-accent);
+  border: 0;
+  cursor: pointer;
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-bottom-bar__top:hover {
+  background: var(--ds-color-background-accent-hover);
+}
