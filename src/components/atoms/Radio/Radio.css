@@ -1,0 +1,122 @@
+.ds-radio {
+  position: relative;
+  display: inline-flex;
+  gap: var(--ds-space-2);
+  align-items: center;
+  font: var(--ds-typography-compact);
+  color: var(--ds-color-text-primary);
+  cursor: pointer;
+}
+
+/* The native input stays in the page for keyboard and screen readers, on top of the circle. */
+.ds-radio__input {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--ds-radio-size);
+  height: var(--ds-radio-size);
+  margin: auto 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ds-radio__circle {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--ds-radio-size);
+  height: var(--ds-radio-size);
+  background: var(--ds-color-background-field);
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-full);
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-radio__dot {
+  display: none;
+  width: var(--ds-radio-dot);
+  height: var(--ds-radio-dot);
+  background: var(--ds-color-text-on-accent);
+  border-radius: var(--ds-radius-full);
+}
+
+.ds-radio:hover .ds-radio__circle,
+.ds-radio[data-state='hover'] .ds-radio__circle {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-radio__input:focus-visible + .ds-radio__circle,
+.ds-radio[data-state='focus'] .ds-radio__circle {
+  box-shadow: var(--ds-focus-ring);
+}
+
+/* A yellow circle with a dark dot. A yellow dot on white would be below 3:1. */
+.ds-radio__input:checked + .ds-radio__circle {
+  background: var(--ds-color-background-accent);
+  border-color: var(--ds-color-background-accent);
+}
+
+.ds-radio:hover .ds-radio__input:checked + .ds-radio__circle,
+.ds-radio[data-state='hover'] .ds-radio__input:checked + .ds-radio__circle {
+  background: var(--ds-color-background-accent-hover);
+  border-color: var(--ds-color-background-accent-hover);
+}
+
+.ds-radio__input:checked + .ds-radio__circle .ds-radio__dot {
+  display: block;
+}
+
+.ds-radio[data-disabled] {
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-radio[data-disabled] .ds-radio__circle,
+.ds-radio[data-disabled] .ds-radio__input:checked + .ds-radio__circle {
+  background: var(--ds-color-background-disabled);
+  border-color: transparent;
+}
+
+.ds-radio[data-disabled] .ds-radio__dot {
+  background: var(--ds-color-text-disabled);
+}
+
+.ds-radio-group {
+  display: grid;
+  gap: var(--ds-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ds-radio-group__legend {
+  margin-bottom: var(--ds-space-2);
+  padding: 0;
+  font: var(--ds-typography-compact-bold);
+  color: var(--ds-color-text-primary);
+}
+
+.ds-radio-group__options {
+  display: grid;
+  gap: var(--ds-space-3);
+  justify-items: start;
+}
+
+.ds-radio-group--inline .ds-radio-group__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3) var(--ds-space-6);
+}
+
+.ds-radio-group--error .ds-radio__circle {
+  border-color: var(--ds-color-border-danger);
+}
+
+.ds-radio-group__error {
+  display: flex;
+  gap: var(--ds-space-1);
+  align-items: center;
+  margin: 0;
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-danger);
+}

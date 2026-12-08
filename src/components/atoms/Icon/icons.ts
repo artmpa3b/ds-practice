@@ -33,6 +33,7 @@ import {
   IconSettings,
   IconShoppingCart,
   IconStar,
+  IconStarFilled,
   IconUser,
   IconX,
 } from '@tabler/icons-react';
@@ -76,6 +77,7 @@ export const icons = {
   search: IconSearch,
   settings: IconSettings,
   star: IconStar,
+  'star-filled': IconStarFilled,
   user: IconUser,
   x: IconBrandX,
 } as const;
