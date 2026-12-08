@@ -14,6 +14,6 @@ export default defineMain({
     level('components/molecules', 'Molecules'),
     level('components/organisms', 'Organisms'),
   ],
-  addons: ['@chromatic-com/storybook', '@storybook/addon-vitest', '@storybook/addon-a11y', '@storybook/addon-docs'],
+  addons: ['@chromatic-com/storybook', '@storybook/addon-vitest', '@storybook/addon-a11y', '@storybook/addon-docs', '@storybook/addon-themes'],
   framework: '@storybook/react-vite',
 });

@@ -89,3 +89,24 @@ export const Ghost = meta.story({
   render: () => <StateGrid variant="ghost" />,
   parameters: gridParameters,
 });
+
+export const LoadingState = meta.story({
+  name: 'Loading',
+  args: { variant: 'primary', loading: true },
+  play: async ({ canvas }) => {
+    // The label is hidden visually, but the button must keep its accessible name.
+    const button = canvas.getByRole('button', { name: 'Add to cart' });
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+    await expect(button).toBeDisabled();
+  },
+});
+
+export const CssCheck = meta.story({
+  args: { variant: 'primary' },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Add to cart' });
+    // Primary uses --ds-color-background-accent → --ds-color-yellow-500 (#ffbe00).
+    // Fails if the generated token CSS did not load.
+    await expect(getComputedStyle(button).backgroundColor).toBe('rgb(255, 190, 0)');
+  },
+});
