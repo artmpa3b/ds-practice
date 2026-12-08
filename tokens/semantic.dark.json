@@ -25,6 +25,14 @@
         "$value": "{color.gray.200}",
         "$type": "color"
       },
+      "selected": {
+        "$value": "{color.gray.200}",
+        "$type": "color"
+      },
+      "selected-hover": {
+        "$value": "{color.gray.100}",
+        "$type": "color"
+      },
       "ghost-hover": {
         "$value": "{color.gray.800}",
         "$type": "color"
