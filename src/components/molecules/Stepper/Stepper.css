@@ -1,0 +1,85 @@
+/* The list shows through the 2 px seams between the arrows, so its colour is the seam colour. */
+.ds-stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  background: var(--ds-color-border-default);
+}
+
+.ds-stepper__step {
+  --arrow: var(--ds-stepper-arrow);
+
+  display: flex;
+  flex: 1 0 auto;
+  height: var(--ds-stepper-height);
+  clip-path: polygon(0 0, calc(100% - var(--arrow)) 0, 100% 50%, calc(100% - var(--arrow)) 100%, 0 100%, var(--arrow) 50%);
+}
+
+/* Each step slides under the arrow of the step before it; 2 px stay open as the seam. */
+.ds-stepper__step + .ds-stepper__step {
+  margin-left: calc(2px - var(--arrow));
+}
+
+.ds-stepper__step:first-child {
+  clip-path: polygon(0 0, calc(100% - var(--arrow)) 0, 100% 50%, calc(100% - var(--arrow)) 100%, 0 100%);
+}
+
+.ds-stepper__step:last-child {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--arrow) 50%);
+}
+
+.ds-stepper__step:only-child {
+  clip-path: none;
+}
+
+.ds-stepper__content {
+  display: flex;
+  flex: 1;
+  gap: var(--ds-space-2);
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--ds-stepper-padding-x);
+  font: var(--ds-typography-compact-bold);
+  color: inherit;
+  white-space: nowrap;
+}
+
+.ds-stepper__button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-stepper__button:hover .ds-stepper__label,
+.ds-stepper__step[data-state='hover'] .ds-stepper__label {
+  text-decoration: underline;
+}
+
+/* The ring takes the text colour: the blue ring is too faint on the dark completed steps. */
+.ds-stepper__button:focus-visible,
+.ds-stepper__step[data-state='focus'] .ds-stepper__content {
+  outline: 2px solid currentcolor;
+  outline-offset: -6px;
+}
+
+.ds-stepper__step--complete {
+  color: var(--ds-color-text-on-neutral);
+  background: var(--ds-color-background-neutral);
+}
+
+.ds-stepper__check {
+  color: var(--ds-color-text-on-neutral-accent);
+}
+
+.ds-stepper__step--current {
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-background-accent);
+}
+
+.ds-stepper__step--upcoming {
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-neutral-subtle);
+}

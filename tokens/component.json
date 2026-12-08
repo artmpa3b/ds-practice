@@ -186,5 +186,29 @@
       "$value": "{space.2}",
       "$type": "dimension"
     }
+  },
+  "accordion": {
+    "toggle-size": {
+      "$value": "{size.20}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.3}",
+      "$type": "dimension"
+    }
+  },
+  "stepper": {
+    "height": {
+      "$value": "{size.48}",
+      "$type": "dimension"
+    },
+    "arrow": {
+      "$value": "{size.16}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    }
   }
 }
