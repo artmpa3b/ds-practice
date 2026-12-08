@@ -1,0 +1,84 @@
+.ds-input {
+  display: grid;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+
+.ds-input__label {
+  font: var(--ds-typography-compact-bold);
+  color: var(--ds-color-text-primary);
+}
+
+.ds-input__control {
+  display: flex;
+  gap: var(--ds-field-gap);
+  align-items: center;
+  height: var(--ds-field-height-medium);
+  padding: 0 var(--ds-field-padding-x);
+  color: var(--ds-color-text-secondary);
+  background: var(--ds-color-background-field);
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-field-radius);
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-input--large .ds-input__control {
+  height: var(--ds-field-height-large);
+}
+
+/* What the user types is content, so it uses the body style, not a label style. */
+.ds-input__field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  font: var(--ds-typography-body);
+  color: var(--ds-color-text-primary);
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.ds-input__field::placeholder {
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-input__control:hover,
+.ds-input[data-state='hover'] .ds-input__control {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-input__control:focus-within,
+.ds-input[data-state='focus'] .ds-input__control {
+  border-color: var(--ds-color-border-focus);
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-input--error .ds-input__control,
+.ds-input--error .ds-input__control:hover {
+  border-color: var(--ds-color-border-danger);
+}
+
+.ds-input[data-disabled] .ds-input__control {
+  background: var(--ds-color-background-disabled);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+.ds-input[data-disabled] .ds-input__field {
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-input__message {
+  display: flex;
+  gap: var(--ds-space-1);
+  align-items: center;
+  margin: 0;
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-input__message--error {
+  color: var(--ds-color-text-danger);
+}

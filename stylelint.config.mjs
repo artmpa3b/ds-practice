@@ -21,6 +21,8 @@ export default {
       // A transition names its property, so only its timing has to be a token.
       transition: ['/var\\(--ds-/', 'none'],
     },
+    // State selectors (:hover, [data-state], [data-disabled]) are ordered on purpose: later states win.
+    'no-descending-specificity': null,
     'selector-class-pattern': null,
     'keyframes-name-pattern': null,
     'import-notation': 'string',

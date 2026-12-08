@@ -1,16 +1,110 @@
 {
   "button": {
     "height": {
-      "small": { "$value": "{size.32}", "$type": "dimension" },
-      "medium": { "$value": "{size.40}", "$type": "dimension" },
-      "large": { "$value": "{size.48}", "$type": "dimension" }
+      "small": {
+        "$value": "{size.32}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{size.40}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{size.48}",
+        "$type": "dimension"
+      }
     },
     "padding-x": {
-      "small": { "$value": "{space.3}", "$type": "dimension" },
-      "medium": { "$value": "{space.4}", "$type": "dimension" },
-      "large": { "$value": "{space.6}", "$type": "dimension" }
+      "small": {
+        "$value": "{space.3}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{space.4}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{space.6}",
+        "$type": "dimension"
+      }
     },
-    "radius": { "$value": "{radius.8}", "$type": "dimension" },
-    "gap": { "$value": "{space.2}", "$type": "dimension" }
+    "radius": {
+      "$value": "{radius.8}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    }
+  },
+  "field": {
+    "height": {
+      "medium": {
+        "$value": "{size.40}",
+        "$type": "dimension"
+      },
+      "large": {
+        "$value": "{size.48}",
+        "$type": "dimension"
+      }
+    },
+    "padding-x": {
+      "$value": "{space.3}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.8}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    }
+  },
+  "checkbox": {
+    "size": {
+      "$value": "{size.20}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.4}",
+      "$type": "dimension"
+    }
+  },
+  "badge": {
+    "height": {
+      "$value": "{size.20}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.1}",
+      "$type": "dimension"
+    }
+  },
+  "tag": {
+    "height": {
+      "small": {
+        "$value": "{size.24}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{size.32}",
+        "$type": "dimension"
+      }
+    },
+    "padding-x": {
+      "small": {
+        "$value": "{space.2}",
+        "$type": "dimension"
+      },
+      "medium": {
+        "$value": "{space.3}",
+        "$type": "dimension"
+      }
+    },
+    "radius": {
+      "$value": "{radius.full}",
+      "$type": "dimension"
+    }
   }
 }

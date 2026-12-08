@@ -32,6 +32,30 @@
       "disabled": {
         "$value": "{color.gray.100}",
         "$type": "color"
+      },
+      "field": {
+        "$value": "{color.gray.0}",
+        "$type": "color"
+      },
+      "neutral-subtle": {
+        "$value": "{color.gray.100}",
+        "$type": "color"
+      },
+      "accent-subtle": {
+        "$value": "{color.yellow.100}",
+        "$type": "color"
+      },
+      "danger-subtle": {
+        "$value": "{color.red.100}",
+        "$type": "color"
+      },
+      "success-subtle": {
+        "$value": "{color.green.100}",
+        "$type": "color"
+      },
+      "danger": {
+        "$value": "{color.red.500}",
+        "$type": "color"
       }
     },
     "text": {
@@ -66,6 +90,18 @@
       "success": {
         "$value": "{color.green.500}",
         "$type": "color"
+      },
+      "on-accent-subtle": {
+        "$value": "{color.yellow.800}",
+        "$type": "color"
+      },
+      "on-danger": {
+        "$value": "{color.gray.0}",
+        "$type": "color"
+      },
+      "on-danger-subtle": {
+        "$value": "{color.red.700}",
+        "$type": "color"
       }
     },
     "border": {
@@ -75,6 +111,18 @@
       },
       "focus": {
         "$value": "{color.blue.500}",
+        "$type": "color"
+      },
+      "strong": {
+        "$value": "{color.gray.500}",
+        "$type": "color"
+      },
+      "strong-hover": {
+        "$value": "{color.gray.700}",
+        "$type": "color"
+      },
+      "danger": {
+        "$value": "{color.red.500}",
         "$type": "color"
       }
     },
