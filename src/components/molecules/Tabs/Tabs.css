@@ -1,0 +1,128 @@
+.ds-tabs {
+  display: grid;
+  gap: var(--ds-space-4);
+  min-width: 0;
+}
+
+.ds-tabs__list {
+  display: flex;
+  overflow-x: auto;
+}
+
+.ds-tabs__tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--ds-tabs-gap);
+  align-items: center;
+  justify-content: center;
+  height: var(--ds-tabs-height);
+  padding: 0 var(--ds-tabs-padding-x);
+  font: var(--ds-typography-compact-bold);
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: var(--ds-transition-interactive);
+}
+
+/* The ring takes the text colour, so it stays visible on the dark bar, the white tab and in both themes. */
+.ds-tabs__tab:focus-visible,
+.ds-tabs__tab[data-state='focus'] {
+  outline: 2px solid currentcolor;
+  outline-offset: -6px;
+}
+
+.ds-tabs__tab:disabled {
+  cursor: not-allowed;
+}
+
+.ds-tabs__panel:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+/* Bar: the dark section bar with a white open tab. */
+.ds-tabs--bar .ds-tabs__list {
+  background: var(--ds-color-background-neutral);
+}
+
+.ds-tabs--full-width .ds-tabs__tab {
+  flex: 1 0 auto;
+}
+
+.ds-tabs--bar .ds-tabs__tab {
+  color: var(--ds-color-text-on-neutral);
+}
+
+.ds-tabs--bar .ds-tabs__tab + .ds-tabs__tab {
+  border-left: 1px solid var(--ds-color-background-neutral-hover);
+}
+
+.ds-tabs--bar .ds-tabs__tab:hover:not(:disabled, [aria-selected='true']),
+.ds-tabs--bar .ds-tabs__tab[data-state='hover']:not([aria-selected='true']) {
+  background: var(--ds-color-background-neutral-hover);
+}
+
+.ds-tabs--bar .ds-tabs__tab[aria-selected='true'] {
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-surface);
+}
+
+.ds-tabs--bar .ds-tabs__count {
+  color: var(--ds-color-text-on-neutral-accent);
+}
+
+.ds-tabs--bar .ds-tabs__tab[aria-selected='true'] .ds-tabs__count {
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-tabs--bar .ds-tabs__tab:disabled {
+  color: var(--ds-color-text-disabled);
+}
+
+.ds-tabs--bar .ds-tabs__tab:disabled .ds-tabs__count {
+  color: inherit;
+}
+
+/* Link: text tabs. The closed tabs are underlined like links; the open tab is plain text.
+   They wrap instead of scrolling, because a scroll box would cut off the focus ring. */
+.ds-tabs--link .ds-tabs__list {
+  flex-wrap: wrap;
+  gap: var(--ds-space-2) var(--ds-space-6);
+  overflow: visible;
+}
+
+.ds-tabs--link .ds-tabs__tab {
+  height: auto;
+  padding: var(--ds-space-1) 0;
+  color: var(--ds-color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.ds-tabs--link .ds-tabs__tab:hover:not(:disabled),
+.ds-tabs--link .ds-tabs__tab[data-state='hover'] {
+  color: var(--ds-color-text-link);
+}
+
+.ds-tabs--link .ds-tabs__tab[aria-selected='true'] {
+  color: var(--ds-color-text-primary);
+  text-decoration: none;
+  cursor: default;
+}
+
+.ds-tabs--link .ds-tabs__tab:focus-visible,
+.ds-tabs--link .ds-tabs__tab[data-state='focus'] {
+  outline-offset: 2px;
+}
+
+/* inline-block stops the underline of the label from reaching the count. */
+.ds-tabs--link .ds-tabs__count {
+  display: inline-block;
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-tabs--link .ds-tabs__tab:disabled {
+  color: var(--ds-color-text-disabled);
+  text-decoration: none;
+}

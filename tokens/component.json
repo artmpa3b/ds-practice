@@ -172,5 +172,19 @@
       "$value": "{space.2}",
       "$type": "dimension"
     }
+  },
+  "tabs": {
+    "height": {
+      "$value": "{size.48}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    }
   }
 }
