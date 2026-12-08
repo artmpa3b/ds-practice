@@ -1,0 +1,178 @@
+.ds-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-surface);
+  border-radius: var(--ds-radius-4);
+  transition: box-shadow var(--ds-motion-interactive) var(--ds-motion-ease);
+}
+
+.ds-product-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--ds-product-card-media-padding);
+}
+
+.ds-product-card__category {
+  position: absolute;
+  top: var(--ds-space-3);
+  left: var(--ds-space-3);
+  display: grid;
+  place-items: center;
+  width: var(--ds-product-card-category-size);
+  height: var(--ds-product-card-category-size);
+  color: var(--ds-color-icon-secondary);
+  background: var(--ds-color-background-neutral-subtle);
+  border-radius: var(--ds-radius-full);
+}
+
+.ds-product-card__cover {
+  display: contents;
+}
+
+.ds-product-card__cover img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.ds-product-card__info {
+  display: grid;
+  flex: 1;
+  gap: var(--ds-product-card-gap);
+  align-content: start;
+  justify-items: center;
+  padding: var(--ds-product-card-padding);
+  text-align: center;
+  background: var(--ds-color-background-inset);
+}
+
+.ds-product-card__meta {
+  margin: 0;
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-product-card__title {
+  margin: 0;
+  font: var(--ds-typography-body-bold);
+}
+
+.ds-product-card__title a {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--ds-radius-4);
+}
+
+.ds-product-card__title a:hover {
+  text-decoration: underline;
+}
+
+.ds-product-card__title a:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-product-card__note {
+  margin: 0;
+  font: var(--ds-typography-caption-bold);
+  color: var(--ds-color-text-danger);
+}
+
+.ds-product-card__buy {
+  display: grid;
+  gap: var(--ds-space-3);
+  justify-items: center;
+  padding: var(--ds-product-card-padding);
+}
+
+.ds-product-card__buy .ds-select {
+  justify-self: stretch;
+}
+
+/* Open: the card lifts and the drawer hangs below it, over the next row, so the grid does not move. */
+.ds-product-card__drawer {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  gap: var(--ds-space-3);
+  padding: var(--ds-product-card-padding);
+  color: var(--ds-color-text-on-panel);
+  background: var(--ds-color-background-panel);
+  border-bottom-right-radius: var(--ds-radius-4);
+  border-bottom-left-radius: var(--ds-radius-4);
+  box-shadow: var(--ds-shadow-elevation-3);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--ds-motion-interactive) var(--ds-motion-ease),
+    visibility var(--ds-motion-interactive) var(--ds-motion-ease);
+}
+
+.ds-product-card:hover,
+.ds-product-card:focus-within,
+.ds-product-card[data-state='hover'] {
+  z-index: 1;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+  box-shadow: var(--ds-shadow-elevation-3);
+}
+
+.ds-product-card:hover .ds-product-card__drawer,
+.ds-product-card:focus-within .ds-product-card__drawer,
+.ds-product-card[data-state='hover'] .ds-product-card__drawer {
+  visibility: visible;
+  opacity: 1;
+}
+
+.ds-product-card__secondary {
+  display: flex;
+  gap: var(--ds-space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ds-product-card__save {
+  display: inline-flex;
+  gap: var(--ds-space-2);
+  align-items: center;
+  padding: var(--ds-space-1);
+  font: var(--ds-typography-caption-bold);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ds-radius-4);
+  cursor: pointer;
+}
+
+.ds-product-card__save span {
+  text-decoration: underline dashed;
+  text-underline-offset: 0.25em;
+}
+
+.ds-product-card__save:hover,
+.ds-product-card__save[aria-pressed='true'] {
+  color: var(--ds-color-text-on-panel-accent);
+}
+
+.ds-product-card__save:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 0;
+}
+
+/* Touch screens have no hover, so the drawer is part of the card. */
+@media (hover: none) {
+  .ds-product-card__drawer {
+    position: static;
+    visibility: visible;
+    opacity: 1;
+    box-shadow: none;
+  }
+}

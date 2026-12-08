@@ -242,5 +242,23 @@
       "$value": "{space.3}",
       "$type": "dimension"
     }
+  },
+  "product-card": {
+    "padding": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "media-padding": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "category-size": {
+      "$value": "{size.32}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    }
   }
 }

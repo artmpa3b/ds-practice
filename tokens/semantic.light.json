@@ -49,6 +49,10 @@
         "$value": "{color.gray.100}",
         "$type": "color"
       },
+      "inset": {
+        "$value": "{color.gray.50}",
+        "$type": "color"
+      },
       "accent-subtle": {
         "$value": "{color.yellow.100}",
         "$type": "color"
