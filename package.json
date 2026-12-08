@@ -1,0 +1,51 @@
+{
+  "name": "ds-practice",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "tokens": "node style-dictionary.config.mjs",
+    "predev": "npm run tokens",
+    "prebuild": "npm run tokens",
+    "prestorybook": "npm run tokens",
+    "prebuild-storybook": "npm run tokens",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "lint:css": "stylelint \"src/**/*.css\" \".storybook/**/*.css\""
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/addon-vitest": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "chromatic": "^18.17.0",
+    "oxlint": "^1.94.0",
+    "playwright": "latest",
+    "react-docgen": "^8.0.2",
+    "storybook": "^11.0.3",
+    "style-dictionary": "^5.8.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.4.0",
+    "vitest": "latest"
+  }
+}

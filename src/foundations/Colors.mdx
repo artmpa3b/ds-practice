@@ -1,0 +1,32 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
+
+<Meta title="Colors" />
+
+# Colors
+
+Components use only the **semantic** layer. Primitives are the raw palette that the semantic tokens point to.
+Switch the theme in the toolbar: the semantic swatches change, primitives stay the same.
+
+## Semantic: background
+
+<ColorPalette>
+  <ColorItem title="page" subtitle="--ds-color-background-page" colors={{ page: 'var(--ds-color-background-page)' }} />
+  <ColorItem title="surface" subtitle="--ds-color-background-surface" colors={{ surface: 'var(--ds-color-background-surface)' }} />
+  <ColorItem title="accent" subtitle="--ds-color-background-accent" colors={{ default: 'var(--ds-color-background-accent)', hover: 'var(--ds-color-background-accent-hover)' }} />
+  <ColorItem title="neutral" subtitle="--ds-color-background-neutral" colors={{ default: 'var(--ds-color-background-neutral)', hover: 'var(--ds-color-background-neutral-hover)' }} />
+  <ColorItem title="disabled" subtitle="--ds-color-background-disabled" colors={{ disabled: 'var(--ds-color-background-disabled)' }} />
+</ColorPalette>
+
+## Semantic: text
+
+<ColorPalette>
+  <ColorItem title="primary / secondary" subtitle="--ds-color-text-*" colors={{ primary: 'var(--ds-color-text-primary)', secondary: 'var(--ds-color-text-secondary)', disabled: 'var(--ds-color-text-disabled)' }} />
+  <ColorItem title="link / danger" subtitle="--ds-color-text-*" colors={{ link: 'var(--ds-color-text-link)', danger: 'var(--ds-color-text-danger)' }} />
+</ColorPalette>
+
+## Primitives
+
+<ColorPalette>
+  <ColorItem title="yellow" subtitle="--ds-color-yellow-*" colors={{ 100: '#fff4d1', 300: '#ffd75c', 500: '#ffbe00', 600: '#f0a800', 700: '#c98a00' }} />
+  <ColorItem title="gray" subtitle="--ds-color-gray-*" colors={{ 0: '#ffffff', 50: '#f7f7f7', 100: '#ececec', 200: '#dcdcdc', 400: '#9d9d9d', 500: '#6f6f6f', 700: '#3c3c3c', 900: '#1c1c1c', 950: '#121212' }} />
+</ColorPalette>

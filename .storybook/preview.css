@@ -1,0 +1,14 @@
+.sb-surface {
+  min-height: 100vh;
+  padding: var(--ds-space-6);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-page);
+}
+
+/* Docs previews: at least 300 px high, content centred on both axes, grows with taller content. */
+.sb-surface--docs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}

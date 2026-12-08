@@ -1,0 +1,111 @@
+.ds-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--ds-button-height-medium);
+  padding: 0 var(--ds-button-padding-x-medium);
+  border: 1px solid transparent;
+  border-radius: var(--ds-button-radius);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-button__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-button-gap);
+}
+
+.ds-button__icon {
+  display: inline-flex;
+}
+
+/* Sizes */
+.ds-button--small {
+  height: var(--ds-button-height-small);
+  padding: 0 var(--ds-button-padding-x-small);
+}
+
+.ds-button--large {
+  height: var(--ds-button-height-large);
+  padding: 0 var(--ds-button-padding-x-large);
+  font-size: var(--ds-font-size-16);
+}
+
+/* Variants. [data-state] shows hover and focus statically in the docs grid. */
+.ds-button--primary {
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-background-accent);
+}
+
+.ds-button--primary:hover:not(:disabled),
+.ds-button--primary[data-state='hover'] {
+  background: var(--ds-color-background-accent-hover);
+}
+
+.ds-button--secondary {
+  color: var(--ds-color-text-on-neutral);
+  background: var(--ds-color-background-neutral);
+}
+
+.ds-button--secondary:hover:not(:disabled),
+.ds-button--secondary[data-state='hover'] {
+  background: var(--ds-color-background-neutral-hover);
+}
+
+.ds-button--ghost {
+  color: var(--ds-color-text-primary);
+  background: transparent;
+  border-color: var(--ds-color-border-default);
+}
+
+.ds-button--ghost:hover:not(:disabled),
+.ds-button--ghost[data-state='hover'] {
+  background: var(--ds-color-background-ghost-hover);
+}
+
+.ds-button:focus-visible,
+.ds-button[data-state='focus'] {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ds-color-background-page),
+    0 0 0 4px var(--ds-color-border-focus);
+}
+
+.ds-button:disabled:not([aria-busy]) {
+  color: var(--ds-color-text-disabled);
+  background: var(--ds-color-background-disabled);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+/* Loading keeps the variant colours and the width. Opacity, not visibility, keeps the accessible name. */
+.ds-button[aria-busy] {
+  cursor: progress;
+}
+
+.ds-button[aria-busy] .ds-button__content {
+  opacity: 0;
+}
+
+.ds-button__spinner {
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: var(--ds-radius-full);
+  animation: ds-spin 600ms linear infinite;
+}
+
+@keyframes ds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

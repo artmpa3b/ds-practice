@@ -1,0 +1,46 @@
+@import './generated/tokens.light.css';
+@import './generated/tokens.dark.css';
+
+:root {
+  --ds-transition-interactive:
+    background-color var(--ds-duration-fast) ease,
+    color var(--ds-duration-fast) ease,
+    border-color var(--ds-duration-fast) ease,
+    box-shadow var(--ds-duration-fast) ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-16);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.app {
+  min-height: 100vh;
+  padding: var(--ds-space-8);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-page);
+}
+
+.app__row {
+  display: flex;
+  gap: var(--ds-space-3);
+}

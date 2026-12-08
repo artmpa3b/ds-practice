@@ -1,0 +1,67 @@
+{
+  "color": {
+    "yellow": {
+      "100": { "$value": "#fff4d1", "$type": "color" },
+      "300": { "$value": "#ffd75c", "$type": "color" },
+      "500": { "$value": "#ffbe00", "$type": "color" },
+      "600": { "$value": "#f0a800", "$type": "color" },
+      "700": { "$value": "#c98a00", "$type": "color" }
+    },
+    "gray": {
+      "0": { "$value": "#ffffff", "$type": "color" },
+      "50": { "$value": "#f7f7f7", "$type": "color" },
+      "100": { "$value": "#ececec", "$type": "color" },
+      "200": { "$value": "#dcdcdc", "$type": "color" },
+      "400": { "$value": "#9d9d9d", "$type": "color" },
+      "500": { "$value": "#6f6f6f", "$type": "color" },
+      "700": { "$value": "#3c3c3c", "$type": "color" },
+      "800": { "$value": "#2a2a2a", "$type": "color" },
+      "900": { "$value": "#1c1c1c", "$type": "color" },
+      "950": { "$value": "#121212", "$type": "color" }
+    },
+    "blue": {
+      "400": { "$value": "#7fb2e6", "$type": "color" },
+      "500": { "$value": "#3d84cf", "$type": "color" }
+    },
+    "red": {
+      "400": { "$value": "#ff6b8a", "$type": "color" },
+      "500": { "$value": "#d4234a", "$type": "color" }
+    }
+  },
+  "space": {
+    "0": { "$value": "0px", "$type": "dimension" },
+    "1": { "$value": "4px", "$type": "dimension" },
+    "2": { "$value": "8px", "$type": "dimension" },
+    "3": { "$value": "12px", "$type": "dimension" },
+    "4": { "$value": "16px", "$type": "dimension" },
+    "6": { "$value": "24px", "$type": "dimension" },
+    "8": { "$value": "32px", "$type": "dimension" }
+  },
+  "radius": {
+    "4": { "$value": "4px", "$type": "dimension" },
+    "8": { "$value": "8px", "$type": "dimension" },
+    "full": { "$value": "999px", "$type": "dimension" }
+  },
+  "size": {
+    "32": { "$value": "32px", "$type": "dimension" },
+    "40": { "$value": "40px", "$type": "dimension" },
+    "48": { "$value": "48px", "$type": "dimension" }
+  },
+  "font": {
+    "family": {
+      "sans": { "$value": "Inter, Arial, Helvetica, sans-serif", "$type": "fontFamily" }
+    },
+    "size": {
+      "12": { "$value": "12px", "$type": "dimension" },
+      "14": { "$value": "14px", "$type": "dimension" },
+      "16": { "$value": "16px", "$type": "dimension" }
+    },
+    "weight": {
+      "regular": { "$value": "400", "$type": "fontWeight" },
+      "semibold": { "$value": "600", "$type": "fontWeight" }
+    }
+  },
+  "duration": {
+    "fast": { "$value": "120ms", "$type": "duration" }
+  }
+}
