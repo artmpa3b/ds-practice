@@ -2,12 +2,12 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import './Button.css';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
-export type ButtonSize = 'small' | 'medium' | 'large';
+export type ButtonSize = 'small' | 'medium' | 'large' | 'xlarge';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Visual style. Primary is the one main action on a screen. */
   variant?: ButtonVariant;
-  /** Height: small 32 px, medium 40 px, large 48 px. */
+  /** Height: small 32 px, medium 40 px, large 48 px, xlarge 64 px. Use xlarge only for the final checkout action. */
   size?: ButtonSize;
   /** Shows a spinner, keeps the width, and blocks repeat clicks. */
   loading?: boolean;

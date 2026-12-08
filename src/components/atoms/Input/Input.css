@@ -22,6 +22,14 @@
   transition: var(--ds-transition-interactive);
 }
 
+.ds-input--small .ds-input__control {
+  height: var(--ds-field-height-small);
+}
+
+.ds-input--small .ds-input__field {
+  font: var(--ds-typography-compact);
+}
+
 .ds-input--large .ds-input__control {
   height: var(--ds-field-height-large);
 }

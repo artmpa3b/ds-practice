@@ -7,10 +7,15 @@ import './preview.css';
 
 export default definePreview({
   addons: [addonA11y(), addonDocs(), addonThemes()],
-  initialGlobals: { backgrounds: { value: 'page' } },
+  // Components sit on cards, as in the mockups. The gray page holds only page titles.
+  initialGlobals: { backgrounds: { value: 'surface' } },
   decorators: [
-    (Story, { viewMode }) => (
-      <div className={viewMode === 'docs' ? 'sb-surface sb-surface--docs' : 'sb-surface'}>
+    // The wrapper paints the chosen background itself, so the test runner checks contrast on it too.
+    (Story, { viewMode, globals }) => (
+      <div
+        className={viewMode === 'docs' ? 'sb-surface sb-surface--docs' : 'sb-surface'}
+        data-background={globals.backgrounds?.value === 'page' ? 'page' : 'surface'}
+      >
         <Story />
       </div>
     ),

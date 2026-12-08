@@ -2,7 +2,7 @@ import { useId, type InputHTMLAttributes } from 'react';
 import { Icon, type IconName } from '../Icon';
 import './Input.css';
 
-export type InputSize = 'medium' | 'large';
+export type InputSize = 'small' | 'medium' | 'large';
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   /** Every field has a label. Use `hideLabel` when the design shows none (a search field). */
@@ -14,7 +14,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   error?: string;
   /** Icon at the start of the field. */
   icon?: IconName;
-  /** medium 40 px, large 48 px. */
+  /** small 32 px for dense forms and cards, medium 40 px, large 48 px. */
   size?: InputSize;
   /** Forces a visual state for documentation. Do not use in product code. */
   'data-state'?: 'hover' | 'focus';

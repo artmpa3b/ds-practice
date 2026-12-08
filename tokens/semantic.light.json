@@ -2,7 +2,7 @@
   "color": {
     "background": {
       "page": {
-        "$value": "{color.gray.50}",
+        "$value": "{color.gray.200}",
         "$type": "color"
       },
       "surface": {
@@ -56,6 +56,10 @@
       "danger": {
         "$value": "{color.red.500}",
         "$type": "color"
+      },
+      "panel": {
+        "$value": "{color.gray.750}",
+        "$type": "color"
       }
     },
     "text": {
@@ -106,7 +110,7 @@
     },
     "border": {
       "default": {
-        "$value": "{color.gray.200}",
+        "$value": "{color.gray.300}",
         "$type": "color"
       },
       "focus": {

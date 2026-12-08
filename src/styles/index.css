@@ -10,7 +10,7 @@
     border-color var(--ds-motion-interactive) var(--ds-motion-ease),
     box-shadow var(--ds-motion-interactive) var(--ds-motion-ease);
   --ds-focus-ring:
-    0 0 0 2px var(--ds-color-background-page),
+    0 0 0 2px var(--ds-color-background-surface),
     0 0 0 4px var(--ds-color-border-focus);
 }
 
