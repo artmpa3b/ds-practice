@@ -74,11 +74,5 @@ export const Catalog = meta.story({
 
 /** The same page in a narrow window: two columns, and the category bar scrolls sideways. */
 export const Narrow = meta.story({
-  decorators: [
-    (Story) => (
-      <div style={{ width: 560 }}>
-        <Story />
-      </div>
-    ),
-  ],
+  globals: { viewport: { value: 'mobile2', isRotated: false } },
 });
