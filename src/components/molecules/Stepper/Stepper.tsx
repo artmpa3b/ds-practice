@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Icon } from '../../atoms/Icon';
 import './Stepper.css';
 
@@ -22,9 +23,19 @@ export interface StepperProps {
 /** The steps of a process, such as checkout, with the current step marked. */
 export function Stepper({ label, steps, current, onStepClick, className }: StepperProps) {
   const currentIndex = steps.findIndex((s) => s.id === current);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  // On a narrow screen the list scrolls sideways; keep the current step in view. Only the list scrolls, not the page.
+  useEffect(() => {
+    const list = listRef.current;
+    const step = list?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!list || !step || list.scrollWidth <= list.clientWidth) return;
+    const offset = step.getBoundingClientRect().left - list.getBoundingClientRect().left;
+    list.scrollLeft += offset - (list.clientWidth - step.offsetWidth) / 2;
+  }, [current]);
 
   return (
-    <ol className={['ds-stepper', className].filter(Boolean).join(' ')} aria-label={label}>
+    <ol ref={listRef} className={['ds-stepper', className].filter(Boolean).join(' ')} aria-label={label}>
       {steps.map((step, index) => {
         const status = index < currentIndex ? 'complete' : index === currentIndex ? 'current' : 'upcoming';
         const content = (

@@ -1,0 +1,38 @@
+.ds-customer-strip {
+  display: flex;
+  gap: var(--ds-customer-strip-gap);
+  align-items: center;
+  min-width: 0;
+  padding: var(--ds-customer-strip-padding-y) var(--ds-customer-strip-padding-x);
+  color: var(--ds-color-text-on-panel);
+  background: var(--ds-color-background-panel);
+}
+
+.ds-customer-strip__text {
+  display: grid;
+  min-width: 0;
+}
+
+.ds-customer-strip__name {
+  font: var(--ds-typography-compact-bold);
+}
+
+.ds-customer-strip__link {
+  justify-self: start;
+  font: var(--ds-typography-caption);
+}
+
+/* The dashed line in the default colour is too dark on the panel, so it follows the text. */
+.ds-customer-strip__link.ds-link--subtle {
+  text-decoration-color: currentcolor;
+}
+
+.ds-customer-strip__link:hover {
+  color: var(--ds-color-text-on-panel-accent);
+}
+
+.ds-customer-strip__link:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+  box-shadow: none;
+}
