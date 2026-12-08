@@ -352,5 +352,19 @@
       "$value": "{space.2}",
       "$type": "dimension"
     }
+  },
+  "page": {
+    "max-width": {
+      "$value": "{size.1200}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    }
   }
 }

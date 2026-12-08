@@ -21,3 +21,82 @@ export const categories: CategoryNavItem[] = [
   { id: 'preorders', label: 'Preorders', href: '#preorders', highlight: true },
   { id: 'promotions', label: 'Promotions', href: '#promotions', highlight: true },
 ];
+
+const palette = [
+  ['#3b5b7a', '#14202c'],
+  ['#7a3b52', '#2c1420'],
+  ['#5b7a3b', '#202c14'],
+  ['#7a6a3b', '#2c2614'],
+  ['#4b3b7a', '#1a142c'],
+  ['#3b7a72', '#142c29'],
+];
+
+const titles: [string, string][] = [
+  ['Aurora Drift', 'game'],
+  ['Brass Comet', 'game'],
+  ['Cinder Road', 'movie'],
+  ['Deep Harbor', 'game'],
+  ['Echo Valley', 'software'],
+  ['Frost Line', 'game'],
+  ['Glass Harbor', 'game'],
+  ['Hollow Peak', 'movie'],
+  ['Iron Valley', 'game'],
+  ['Juniper Code', 'software'],
+  ['Kite Runner Club', 'movie'],
+  ['Lumen', 'game'],
+  ['Moss & Stone', 'movie'],
+  ['Northern Lights', 'game'],
+  ['Orbit Studio', 'software'],
+  ['Paper Moon', 'movie'],
+  ['Quiet Orbit', 'game'],
+  ['Red Quarry', 'game'],
+  ['Summit', 'game'],
+  ['Tide Tables', 'software'],
+  ['Umbra', 'game'],
+  ['Velvet Static', 'movie'],
+  ['Wild Signal', 'game'],
+  ['1984 Remastered', 'game'],
+];
+
+const typeMeta: Record<string, string> = {
+  game: 'Action game on two DVDs',
+  software: 'Software for Windows and macOS',
+  movie: 'Movie on Blu-ray',
+};
+
+/** Products for the catalog page story. */
+export const catalogProducts = titles.map(([title, type], i) => {
+  const [from, to] = palette[i % palette.length];
+  const word = title.split(' ')[0].toUpperCase();
+
+  return {
+    id: `p${i}`,
+    type,
+    title: i % 5 === 0 ? `${title}: Complete Edition` : title,
+    href: `#product-${i}`,
+    image: cover(from, to, word.length > 7 ? word.slice(0, 7) : word),
+    meta: typeMeta[type],
+    categoryIcon: type === 'game' ? ('gamepad' as const) : type === 'movie' ? ('movie' as const) : ('disc' as const),
+    categoryLabel: type === 'game' ? 'Games' : type === 'movie' ? 'Movies' : 'Software',
+    rating: ((i * 7) % 5) + 1,
+    note: i % 7 === 3 ? 'Preorder! Release in 25 days' : undefined,
+    options:
+      type === 'game' && i % 3 !== 2
+        ? [
+            { value: 'ps', label: 'For PlayStation' },
+            { value: 'pc', label: 'For PC' },
+          ]
+        : undefined,
+    price: 495 + ((i * 13) % 9) * 250,
+    oldPrice: i % 4 === 0 ? 495 + ((i * 13) % 9) * 250 + 1500 : undefined,
+    attached:
+      i === 1
+        ? [
+            {
+              variant: 'gift' as const,
+              items: [{ title: 'Pilot S300', href: '#joystick', image: cover('#6b6b6b', '#2a2a2a', 'S300', 120, 120), meta: 'Joystick as a gift', rating: 3 }],
+            },
+          ]
+        : undefined,
+  };
+});

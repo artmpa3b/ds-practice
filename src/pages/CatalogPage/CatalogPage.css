@@ -1,0 +1,56 @@
+.ds-page {
+  min-width: 0;
+  background: var(--ds-color-background-page);
+}
+
+.ds-page__main {
+  display: grid;
+  gap: var(--ds-page-gap);
+  max-width: var(--ds-page-max-width);
+  margin: 0 auto;
+  padding: var(--ds-page-gap) var(--ds-page-padding-x) calc(2 * var(--ds-page-gap));
+}
+
+/* The one thing that goes on the gray page itself. */
+.ds-page__title {
+  margin: 0;
+  font: var(--ds-typography-h1);
+  color: var(--ds-color-text-primary);
+  text-align: center;
+}
+
+.ds-page__filters {
+  justify-content: center;
+}
+
+.ds-page__empty {
+  display: grid;
+  gap: var(--ds-space-3);
+  justify-items: center;
+  padding: var(--ds-space-10);
+  font: var(--ds-typography-body);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-surface);
+  border-radius: var(--ds-radius-4);
+}
+
+.ds-page__empty p {
+  margin: 0;
+}
+
+.ds-page__reset {
+  padding: 0;
+  font: var(--ds-typography-body-bold);
+  color: var(--ds-color-text-link);
+  text-decoration: underline dashed;
+  text-underline-offset: 0.2em;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ds-radius-4);
+  cursor: pointer;
+}
+
+.ds-page__reset:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
