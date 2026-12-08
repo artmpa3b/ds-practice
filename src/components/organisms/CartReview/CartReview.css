@@ -1,0 +1,234 @@
+.ds-cart-review {
+  display: grid;
+  min-width: 0;
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-surface);
+}
+
+.ds-cart-review__heading {
+  margin: 0;
+  padding: var(--ds-space-6) var(--ds-cart-review-padding-x) var(--ds-space-4);
+  font: var(--ds-typography-h3);
+}
+
+.ds-cart-review__table {
+  width: 100%;
+  font: var(--ds-typography-compact);
+  border-collapse: collapse;
+}
+
+.ds-cart-review__table th,
+.ds-cart-review__table td {
+  padding: var(--ds-cart-review-padding-y) var(--ds-space-2);
+  font-weight: inherit;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.ds-cart-review__table :is(th, td):first-child {
+  padding-left: var(--ds-cart-review-padding-x);
+}
+
+.ds-cart-review__table :is(th, td):last-child {
+  padding-right: var(--ds-cart-review-padding-x);
+}
+
+.ds-cart-review__table thead th {
+  padding-block: var(--ds-space-3);
+  color: var(--ds-color-text-secondary);
+  background: var(--ds-color-background-inset);
+}
+
+.ds-cart-review__table .ds-cart-review__quantity {
+  width: 1%;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ds-cart-review__table .ds-cart-review__price {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ds-cart-review__row + .ds-cart-review__row > * {
+  border-top: 1px solid var(--ds-color-border-default);
+}
+
+/* A bundled product hangs on the row above it, behind a dashed line with a label. */
+.ds-cart-review__row--bundled > * {
+  padding-top: 0;
+}
+
+.ds-cart-review__row + .ds-cart-review__row--bundled > * {
+  border-top: 1px dashed var(--ds-color-border-strong);
+}
+
+.ds-cart-review__bundle-label {
+  display: block;
+  margin-bottom: var(--ds-space-2);
+  padding-top: var(--ds-space-2);
+  font: var(--ds-typography-caption-bold);
+}
+
+.ds-cart-review__product {
+  display: flex;
+  gap: var(--ds-cart-review-gap);
+  align-items: center;
+  min-width: 0;
+}
+
+.ds-cart-review__image {
+  flex-shrink: 0;
+  width: var(--ds-cart-review-thumb);
+  height: var(--ds-cart-review-thumb);
+  object-fit: contain;
+}
+
+.ds-cart-review__name {
+  display: grid;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+
+.ds-cart-review__meta,
+.ds-cart-review__bonus,
+.ds-cart-review__note {
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-cart-review__title {
+  font: var(--ds-typography-compact-bold);
+}
+
+.ds-cart-review__bonus {
+  display: block;
+  margin-top: var(--ds-space-1);
+}
+
+.ds-cart-review__adjustments {
+  color: var(--ds-color-text-on-panel);
+  background: var(--ds-color-background-panel);
+}
+
+.ds-cart-review__adjustments tr + tr > * {
+  border-top: 1px solid var(--ds-color-background-page);
+}
+
+.ds-cart-review__adjustments .ds-cart-review__price {
+  color: var(--ds-color-text-on-panel-accent);
+}
+
+.ds-cart-review__adjustment {
+  display: flex;
+  gap: var(--ds-cart-review-gap);
+  align-items: center;
+}
+
+.ds-cart-review__adjustment-icon {
+  color: var(--ds-color-text-on-panel-accent);
+}
+
+.ds-cart-review__table tfoot .ds-cart-review__total-label {
+  text-align: right;
+}
+
+.ds-cart-review__table tfoot tr:first-child > * {
+  padding-top: var(--ds-space-6);
+  padding-bottom: var(--ds-space-1);
+}
+
+.ds-cart-review__table .ds-cart-review__note {
+  padding-top: 0;
+  text-align: right;
+}
+
+.ds-cart-review__adjustments .ds-price {
+  color: inherit;
+}
+
+/* A phone has no room for three columns: each row stacks the product over its quantity and price. */
+@media (width < 640px) {
+  .ds-cart-review__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ds-cart-review__table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0 var(--ds-cart-review-padding-x);
+  }
+
+  .ds-cart-review__table tr > * {
+    display: block;
+  }
+
+  .ds-cart-review__table tr > :is(th, td),
+  .ds-cart-review__table tr > :is(th, td):first-child,
+  .ds-cart-review__table tr > :is(th, td):last-child {
+    padding-inline: 0;
+  }
+
+  .ds-cart-review__row > th {
+    grid-column: 1 / -1;
+    padding-bottom: var(--ds-space-2);
+  }
+
+  .ds-cart-review__row > td {
+    padding-top: 0;
+  }
+
+  /* The column headers are hidden, so the quantity names itself. */
+  .ds-cart-review__table .ds-cart-review__quantity {
+    width: auto;
+    text-align: left;
+  }
+
+  .ds-cart-review__row .ds-cart-review__quantity::before {
+    content: attr(data-label) ': ';
+    color: var(--ds-color-text-secondary);
+  }
+
+  .ds-cart-review__row--bundled > td {
+    display: none;
+  }
+
+  .ds-cart-review__table .ds-cart-review__price {
+    white-space: normal;
+  }
+
+  .ds-cart-review__row + .ds-cart-review__row {
+    border-top: 1px solid var(--ds-color-border-default);
+  }
+
+  .ds-cart-review__row + .ds-cart-review__row > *,
+  .ds-cart-review__row + .ds-cart-review__row--bundled > * {
+    border-top: 0;
+  }
+
+  .ds-cart-review__row + .ds-cart-review__row--bundled {
+    border-top: 1px dashed var(--ds-color-border-strong);
+  }
+
+  .ds-cart-review__adjustments tr + tr {
+    border-top: 1px solid var(--ds-color-background-page);
+  }
+
+  .ds-cart-review__adjustments tr + tr > * {
+    border-top: 0;
+  }
+
+  .ds-cart-review__table tfoot tr:first-child > * {
+    padding-top: var(--ds-space-6);
+  }
+
+  .ds-cart-review__table .ds-cart-review__note {
+    grid-column: 1 / -1;
+  }
+}
