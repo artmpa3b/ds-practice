@@ -1,0 +1,132 @@
+.ds-header {
+  min-width: 0;
+}
+
+/* Top bar: small text links and store details on the surface. */
+.ds-header__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-2) var(--ds-header-gap);
+  align-items: center;
+  min-height: var(--ds-header-top-height);
+  padding: var(--ds-space-2) var(--ds-header-padding-x);
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-surface);
+}
+
+.ds-header__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-4);
+  align-items: center;
+  margin-right: auto;
+}
+
+.ds-header__link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--ds-radius-4);
+}
+
+.ds-header__link:hover {
+  text-decoration: underline;
+}
+
+.ds-header__link--current {
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-header__city,
+.ds-header__phone {
+  display: inline-flex;
+  gap: var(--ds-space-1);
+  align-items: center;
+}
+
+.ds-header__city {
+  font: var(--ds-typography-caption-bold);
+}
+
+.ds-header__phone {
+  font: var(--ds-typography-compact);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--ds-radius-4);
+}
+
+/* A button that looks like a dashed link: it opens a picker or acts, it does not go to a page. */
+.ds-header__text-button {
+  display: inline-flex;
+  gap: var(--ds-space-1);
+  align-items: center;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline dashed;
+  text-decoration-color: currentcolor;
+  text-underline-offset: 0.2em;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ds-radius-4);
+  cursor: pointer;
+}
+
+.ds-header__link:focus-visible,
+.ds-header__phone:focus-visible,
+.ds-header__text-button:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+/* Brand bar: the yellow bar with the logo, search, cart and account. The text stays dark in both themes. */
+.ds-header__brand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3) var(--ds-header-gap);
+  align-items: center;
+  min-height: var(--ds-header-brand-height);
+  padding: var(--ds-space-3) var(--ds-header-padding-x);
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-background-accent);
+}
+
+.ds-header__home {
+  display: inline-flex;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--ds-radius-4);
+}
+
+/* On yellow the ring takes the text colour; the blue ring is too faint there. */
+.ds-header__brand :is(a, button):focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.ds-header__search {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.ds-header__cart {
+  display: flex;
+  gap: var(--ds-space-2);
+  align-items: center;
+}
+
+.ds-header__cart-text,
+.ds-header__account {
+  display: grid;
+  justify-items: start;
+  font: var(--ds-typography-caption-bold);
+}
+
+.ds-header__caption {
+  font: var(--ds-typography-caption);
+}
+
+.ds-header__user {
+  font: var(--ds-typography-caption-bold);
+}

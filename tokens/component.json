@@ -288,5 +288,37 @@
       "$value": "{size.64}",
       "$type": "dimension"
     }
+  },
+  "header": {
+    "top-height": {
+      "$value": "{size.40}",
+      "$type": "dimension"
+    },
+    "brand-height": {
+      "$value": "{size.64}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    }
+  },
+  "category-nav": {
+    "height": {
+      "$value": "{size.48}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    }
   }
 }
