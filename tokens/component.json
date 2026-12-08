@@ -320,5 +320,37 @@
       "$value": "{space.2}",
       "$type": "dimension"
     }
+  },
+  "footer": {
+    "padding-y": {
+      "$value": "{space.8}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "social": {
+      "$value": "{size.32}",
+      "$type": "dimension"
+    }
+  },
+  "bottom-bar": {
+    "height": {
+      "$value": "{size.48}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    }
   }
 }
