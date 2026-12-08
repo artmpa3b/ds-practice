@@ -227,10 +227,6 @@
     "64": {
       "$value": "64px",
       "$type": "dimension"
-    },
-    "1200": {
-      "$value": "1200px",
-      "$type": "dimension"
     }
   },
   "font": {

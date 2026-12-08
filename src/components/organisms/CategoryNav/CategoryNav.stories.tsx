@@ -6,6 +6,7 @@ import { CategoryNav } from './CategoryNav';
 const meta = preview.meta({
   component: CategoryNav,
   tags: ['autodocs'],
+  parameters: { bleed: true },
   args: { items: categories, current: 'movies', onItemClick: fn((_id, event) => event.preventDefault()) },
   argTypes: {
     items: { control: false },

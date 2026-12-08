@@ -2,6 +2,22 @@
   min-width: 0;
 }
 
+/* The bands fill the window; the content inside them keeps to the page grid. */
+.ds-header__band {
+  background: var(--ds-color-background-surface);
+}
+
+.ds-header__band--brand {
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-background-accent);
+}
+
+.ds-header__top,
+.ds-header__brand {
+  max-width: var(--ds-layout-content-max-width);
+  margin: 0 auto;
+}
+
 /* Top bar: small text links and store details on the surface. */
 .ds-header__top {
   display: flex;
@@ -12,7 +28,6 @@
   padding: var(--ds-space-2) var(--ds-header-padding-x);
   font: var(--ds-typography-caption);
   color: var(--ds-color-text-primary);
-  background: var(--ds-color-background-surface);
 }
 
 .ds-header__links {
@@ -87,8 +102,6 @@
   align-items: center;
   min-height: var(--ds-header-brand-height);
   padding: var(--ds-space-3) var(--ds-header-padding-x);
-  color: var(--ds-color-text-on-accent);
-  background: var(--ds-color-background-accent);
 }
 
 .ds-header__home {

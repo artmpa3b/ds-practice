@@ -1,10 +1,16 @@
 .ds-footer {
-  display: grid;
-  gap: var(--ds-footer-gap);
   min-width: 0;
-  padding: var(--ds-footer-padding-y) var(--ds-footer-padding-x);
   color: var(--ds-color-text-primary);
   background: var(--ds-color-background-surface);
+}
+
+/* The footer fills the window; its content keeps to the page grid. */
+.ds-footer__inner {
+  display: grid;
+  gap: var(--ds-footer-gap);
+  max-width: var(--ds-layout-content-max-width);
+  margin: 0 auto;
+  padding: var(--ds-footer-padding-y) var(--ds-footer-padding-x);
 }
 
 .ds-footer p {

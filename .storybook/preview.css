@@ -6,6 +6,10 @@
 }
 
 /* Gray page behind the cards. Only page titles go on it. */
+.sb-surface--bleed {
+  padding: 0;
+}
+
 .sb-surface[data-background='page'] {
   background: var(--ds-color-background-page);
 }

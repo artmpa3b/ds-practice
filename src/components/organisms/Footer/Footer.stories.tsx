@@ -31,6 +31,7 @@ const about = [
 const meta = preview.meta({
   component: Footer,
   tags: ['autodocs'],
+  parameters: { bleed: true },
   args: {
     banners: [banner(1), banner(2), banner(3), banner(4)],
     copyright: '© 2012–2026 eStore',

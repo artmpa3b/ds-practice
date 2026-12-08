@@ -68,83 +68,87 @@ export function Header({
 
   return (
     <header className={['ds-header', className].filter(Boolean).join(' ')}>
-      <div className="ds-header__top">
-        {links.length > 0 && (
-          <nav aria-label="Store" className="ds-header__links">
-            {links.map((link) =>
-              link.href === currentHref ? (
-                <a key={link.href} href={link.href} aria-current="page" className="ds-header__link ds-header__link--current">
-                  {link.label}
-                </a>
-              ) : (
-                <a key={link.href} href={link.href} className="ds-header__link">
-                  {link.label}
-                </a>
-              ),
-            )}
-            {topExtra}
-          </nav>
-        )}
+      <div className="ds-header__band">
+        <div className="ds-header__top">
+          {links.length > 0 && (
+            <nav aria-label="Store" className="ds-header__links">
+              {links.map((link) =>
+                link.href === currentHref ? (
+                  <a key={link.href} href={link.href} aria-current="page" className="ds-header__link ds-header__link--current">
+                    {link.label}
+                  </a>
+                ) : (
+                  <a key={link.href} href={link.href} className="ds-header__link">
+                    {link.label}
+                  </a>
+                ),
+              )}
+              {topExtra}
+            </nav>
+          )}
 
-        {city && (
-          <span className="ds-header__city">
-            <Icon name="map-pin" size="small" />
-            <span className="ds-visually-hidden">Delivery city:</span>
-            <button type="button" className="ds-header__text-button" onClick={city.onChange}>
-              {city.name}
-              <Icon name="chevron-down" size="small" />
-            </button>
-          </span>
-        )}
+          {city && (
+            <span className="ds-header__city">
+              <Icon name="map-pin" size="small" />
+              <span className="ds-visually-hidden">Delivery city:</span>
+              <button type="button" className="ds-header__text-button" onClick={city.onChange}>
+                {city.name}
+                <Icon name="chevron-down" size="small" />
+              </button>
+            </span>
+          )}
 
-        {phone && (
-          <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="ds-header__phone">
-            <Icon name="phone" size="small" />
-            {phone}
-          </a>
-        )}
+          {phone && (
+            <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="ds-header__phone">
+              <Icon name="phone" size="small" />
+              {phone}
+            </a>
+          )}
 
-        {promo && <div className="ds-header__promo">{promo}</div>}
+          {promo && <div className="ds-header__promo">{promo}</div>}
+        </div>
       </div>
 
-      <div className="ds-header__brand">
-        <a href={homeHref} className="ds-header__home">
-          <Logo size="medium" />
-          <span className="ds-visually-hidden">Home</span>
-        </a>
+      <div className="ds-header__band ds-header__band--brand">
+        <div className="ds-header__brand">
+          <a href={homeHref} className="ds-header__home">
+            <Logo size="medium" />
+            <span className="ds-visually-hidden">Home</span>
+          </a>
 
-        <form role="search" className="ds-header__search" onSubmit={submit}>
-          <Input name="q" type="search" label={searchLabel} hideLabel placeholder={searchPlaceholder} icon="search" />
-        </form>
+          <form role="search" className="ds-header__search" onSubmit={submit}>
+            <Input name="q" type="search" label={searchLabel} hideLabel placeholder={searchPlaceholder} icon="search" />
+          </form>
 
-        {cart && (
-          <div className="ds-header__cart">
-            <Icon name="cart" size="large" />
-            <span className="ds-header__cart-text">
-              <span id={cartLabelId} className="ds-header__caption">
-                Your cart:
+          {cart && (
+            <div className="ds-header__cart">
+              <Icon name="cart" size="large" />
+              <span className="ds-header__cart-text">
+                <span id={cartLabelId} className="ds-header__caption">
+                  Your cart:
+                </span>
+                <Link variant="subtle" href={cart.href} aria-describedby={cartLabelId}>
+                  {itemsText(cart.count)}
+                </Link>
               </span>
-              <Link variant="subtle" href={cart.href} aria-describedby={cartLabelId}>
-                {itemsText(cart.count)}
-              </Link>
-            </span>
-          </div>
-        )}
-
-        <div className="ds-header__account">
-          {user ? (
-            <>
-              <span className="ds-header__user">{user.name}</span>
-              <button type="button" className="ds-header__text-button" onClick={user.onLogOut}>
-                Log out
-                <Icon name="logout" size="small" />
-              </button>
-            </>
-          ) : (
-            <Link variant="subtle" href={signInHref}>
-              Sign in
-            </Link>
+            </div>
           )}
+
+          <div className="ds-header__account">
+            {user ? (
+              <>
+                <span className="ds-header__user">{user.name}</span>
+                <button type="button" className="ds-header__text-button" onClick={user.onLogOut}>
+                  Log out
+                  <Icon name="logout" size="small" />
+                </button>
+              </>
+            ) : (
+              <Link variant="subtle" href={signInHref}>
+                Sign in
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </header>

@@ -5,7 +5,7 @@ import { CatalogPage } from './CatalogPage';
 
 const meta = preview.meta({
   component: CatalogPage,
-  parameters: { layout: 'fullscreen', controls: { disable: true } },
+  parameters: { bleed: true, controls: { disable: true } },
   globals: { backgrounds: { value: 'page' } },
   args: {
     title: 'Games',
