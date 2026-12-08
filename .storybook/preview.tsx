@@ -11,9 +11,12 @@ export default definePreview({
   initialGlobals: { backgrounds: { value: 'surface' } },
   decorators: [
     // The wrapper paints the chosen background itself, so the test runner checks contrast on it too.
-    (Story, { viewMode, globals }) => (
+    // `bleed` drops the padding, for pages and bars that fill the window.
+    (Story, { viewMode, globals, parameters }) => (
       <div
-        className={viewMode === 'docs' ? 'sb-surface sb-surface--docs' : 'sb-surface'}
+        className={['sb-surface', viewMode === 'docs' && 'sb-surface--docs', parameters.bleed && 'sb-surface--bleed']
+          .filter(Boolean)
+          .join(' ')}
         data-background={globals.backgrounds?.value === 'page' ? 'page' : 'surface'}
       >
         <Story />

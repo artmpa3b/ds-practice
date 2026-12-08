@@ -4,10 +4,12 @@
   background: var(--ds-color-background-neutral);
 }
 
+/* The bar fills the window; the items keep to the page grid. */
 .ds-category-nav__list {
   display: flex;
-  margin: 0;
-  padding: 0;
+  max-width: var(--ds-layout-content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--ds-layout-page-padding);
   list-style: none;
 }
 

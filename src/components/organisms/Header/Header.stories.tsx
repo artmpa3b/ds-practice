@@ -33,6 +33,7 @@ const more = (
 const meta = preview.meta({
   component: Header,
   tags: ['autodocs'],
+  parameters: { bleed: true },
   args: {
     links,
     currentHref: '#news',

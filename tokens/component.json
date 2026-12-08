@@ -303,7 +303,7 @@
       "$type": "dimension"
     },
     "padding-x": {
-      "$value": "{space.6}",
+      "$value": "{layout.page-padding}",
       "$type": "dimension"
     }
   },
@@ -327,7 +327,7 @@
       "$type": "dimension"
     },
     "padding-x": {
-      "$value": "{space.6}",
+      "$value": "{layout.page-padding}",
       "$type": "dimension"
     },
     "gap": {
@@ -350,6 +350,20 @@
     },
     "gap": {
       "$value": "{space.2}",
+      "$type": "dimension"
+    }
+  },
+  "page": {
+    "max-width": {
+      "$value": "{layout.content-max-width}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{layout.page-padding}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.6}",
       "$type": "dimension"
     }
   }
