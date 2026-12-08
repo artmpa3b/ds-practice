@@ -1,0 +1,51 @@
+.ds-category-nav {
+  min-width: 0;
+  overflow-x: auto;
+  background: var(--ds-color-background-neutral);
+}
+
+.ds-category-nav__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-category-nav__item {
+  flex: 1 0 auto;
+}
+
+.ds-category-nav__item + .ds-category-nav__item {
+  border-left: 1px solid var(--ds-color-background-neutral-hover);
+}
+
+.ds-category-nav__link {
+  display: flex;
+  gap: var(--ds-category-nav-gap);
+  align-items: center;
+  justify-content: center;
+  height: var(--ds-category-nav-height);
+  padding: 0 var(--ds-category-nav-padding-x);
+  font: var(--ds-typography-compact-bold);
+  color: var(--ds-color-text-on-neutral);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-category-nav__link--highlight {
+  color: var(--ds-color-text-on-neutral-accent);
+}
+
+.ds-category-nav__link:hover,
+.ds-category-nav__link[data-state='hover'],
+.ds-category-nav__link[aria-current='page'] {
+  background: var(--ds-color-background-neutral-hover);
+}
+
+/* The ring takes the text colour, so it shows on the dark bar in both themes. */
+.ds-category-nav__link:focus-visible,
+.ds-category-nav__link[data-state='focus'] {
+  outline: 2px solid currentcolor;
+  outline-offset: -6px;
+}
