@@ -1,0 +1,40 @@
+.ds-logo {
+  --ds-logo-height: var(--ds-size-32);
+
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--ds-logo-height) * 0.2);
+  height: var(--ds-logo-height);
+  font-family: var(--ds-font-family-sans);
+  font-weight: var(--ds-font-weight-semibold);
+  color: inherit;
+  user-select: none;
+}
+
+.ds-logo--small {
+  --ds-logo-height: var(--ds-size-24);
+}
+
+.ds-logo--large {
+  --ds-logo-height: var(--ds-size-48);
+}
+
+/* The mark and word scale with the logo height, so they are proportions, not type tokens. */
+.ds-logo__mark {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ds-logo-height);
+  height: var(--ds-logo-height);
+  padding-bottom: calc(var(--ds-logo-height) * 0.08);
+  font-size: calc(var(--ds-logo-height) * 0.78);
+  line-height: 1;
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-background-accent);
+  border-radius: calc(var(--ds-logo-height) * 0.28);
+}
+
+.ds-logo__word {
+  font-size: calc(var(--ds-logo-height) * 0.75);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}

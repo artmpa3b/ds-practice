@@ -1,0 +1,24 @@
+.ds-icon {
+  flex-shrink: 0;
+  width: var(--ds-icon-size-medium);
+  height: var(--ds-icon-size-medium);
+  color: currentcolor;
+
+  /* One line width for every size: the stroke does not scale with the icon box. */
+  stroke-width: var(--ds-icon-stroke);
+  vector-effect: non-scaling-stroke;
+}
+
+.ds-icon * {
+  vector-effect: non-scaling-stroke;
+}
+
+.ds-icon--small {
+  width: var(--ds-icon-size-small);
+  height: var(--ds-icon-size-small);
+}
+
+.ds-icon--large {
+  width: var(--ds-icon-size-large);
+  height: var(--ds-icon-size-large);
+}

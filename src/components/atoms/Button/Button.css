@@ -7,10 +7,7 @@
   padding: 0 var(--ds-button-padding-x-medium);
   border: 1px solid transparent;
   border-radius: var(--ds-button-radius);
-  font-family: var(--ds-font-family-sans);
-  font-size: var(--ds-font-size-14);
-  font-weight: var(--ds-font-weight-semibold);
-  line-height: 1;
+  font: var(--ds-typography-compact-bold);
   white-space: nowrap;
   cursor: pointer;
   transition: var(--ds-transition-interactive);
@@ -35,7 +32,7 @@
 .ds-button--large {
   height: var(--ds-button-height-large);
   padding: 0 var(--ds-button-padding-x-large);
-  font-size: var(--ds-font-size-16);
+  font: var(--ds-typography-body-bold);
 }
 
 /* Variants. [data-state] shows hover and focus statically in the docs grid. */
@@ -73,9 +70,7 @@
 .ds-button:focus-visible,
 .ds-button[data-state='focus'] {
   outline: none;
-  box-shadow:
-    0 0 0 2px var(--ds-color-background-page),
-    0 0 0 4px var(--ds-color-border-focus);
+  box-shadow: var(--ds-focus-ring);
 }
 
 .ds-button:disabled:not([aria-busy]) {

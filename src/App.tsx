@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { Button } from './components/atoms/Button';
+import { Icon } from './components/atoms/Icon';
+import { Logo } from './components/atoms/Logo';
+import { Text } from './components/atoms/Text';
 
 /** A small product screen built only from system components. */
 export function App() {
@@ -7,9 +10,13 @@ export function App() {
 
   return (
     <div data-theme={theme} className="app">
-      <h1>ds-practice</h1>
+      <Logo size="large" />
+      <Text variant="h1">Autumn sale</Text>
+      <Text tone="secondary">Games, films and music up to 30% off.</Text>
       <div className="app__row">
-        <Button variant="primary">Add to cart</Button>
+        <Button variant="primary" icon={<Icon name="cart" size="small" />}>
+          Add to cart
+        </Button>
         <Button variant="secondary" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
           Switch theme
         </Button>

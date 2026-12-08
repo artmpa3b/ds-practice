@@ -1,6 +1,10 @@
 # ds-practice
 
-A practice design system: Figma → tokens → GitHub → Storybook.
+A practice design system for **eStore**, a made-up multimedia shop: Figma → tokens → GitHub → Storybook.
+
+Storybook: https://artmpa3b.github.io/ds-practice/
+
+Font: Inter. Icons: Tabler, only the ones listed in `src/components/atoms/Icon/icons.ts`.
 
 ## Commands
 
@@ -17,6 +21,7 @@ A practice design system: Figma → tokens → GitHub → Storybook.
 
 ```
 tokens/primitives.json       raw palette and scales      --ds-color-yellow-500
+tokens/semantic.base.json    meaning, any theme          --ds-typography-h1, --ds-icon-stroke
 tokens/semantic.light.json   meaning, light theme        --ds-color-background-accent
 tokens/semantic.dark.json    meaning, dark theme         (same names, other values)
 tokens/component.json        per component               --ds-button-height-medium

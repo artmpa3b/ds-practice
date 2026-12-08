@@ -17,7 +17,9 @@ export default {
         'inherit',
         'none',
       ],
-      '/^(border-radius|font-size|font-weight|font-family|gap|transition)$/': ['/^var\\(--ds-/', '0', 'inherit'],
+      '/^(border-radius|font-size|font-weight|font-family|font|gap|box-shadow)$/': ['/^var\\(--ds-/', '/^calc\\(var\\(--ds-/', '0', 'inherit', 'none'],
+      // A transition names its property, so only its timing has to be a token.
+      transition: ['/var\\(--ds-/', 'none'],
     },
     'selector-class-pattern': null,
     'keyframes-name-pattern': null,

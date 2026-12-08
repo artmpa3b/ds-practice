@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { RadiusRow, ShadowRow, SpaceRow, TokenTable } from './blocks';
+
+<Meta title="Spacing, radius and elevation" />
+
+# Spacing
+
+A 4 px scale. Paddings and gaps come only from it.
+
+<TokenTable>
+  {['1', '2', '3', '4', '5', '6', '8', '10', '12', '16'].map((name) => <SpaceRow key={name} name={name} />)}
+</TokenTable>
+
+# Radius
+
+<TokenTable>
+  {['4', '8', '12', '16', 'full'].map((name) => <RadiusRow key={name} name={name} />)}
+</TokenTable>
+
+# Elevation
+
+Shadows are semantic: the dark theme uses stronger ones, because a light shadow is not visible on a dark page.
+
+<TokenTable>
+  {['1', '2', '3'].map((name) => <ShadowRow key={name} name={name} />)}
+</TokenTable>
+
+# Layout
+
+| Token | Use |
+|---|---|
+| `--ds-layout-content-max-width` | Content between header and footer, page paddings included |
+| `--ds-layout-page-padding` / `-mobile` | Side paddings of the page |
+| `--ds-layout-grid-gap` | Gap between cards in a grid |
+| `--ds-layout-breakpoint-sm/md/lg` | 640 / 960 / 1200 px. Reference only: CSS variables do not work inside `@media` |

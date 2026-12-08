@@ -1,0 +1,22 @@
+.ds-text {
+  margin: 0;
+}
+
+.ds-text--display { font: var(--ds-typography-display); }
+.ds-text--h1 { font: var(--ds-typography-h1); }
+.ds-text--h2 { font: var(--ds-typography-h2); }
+.ds-text--h3 { font: var(--ds-typography-h3); }
+.ds-text--body { font: var(--ds-typography-body); }
+.ds-text--body-bold { font: var(--ds-typography-body-bold); }
+.ds-text--compact { font: var(--ds-typography-compact); }
+.ds-text--compact-bold { font: var(--ds-typography-compact-bold); }
+.ds-text--caption { font: var(--ds-typography-caption); }
+.ds-text--caption-bold { font: var(--ds-typography-caption-bold); }
+
+.ds-text--tone-primary { color: var(--ds-color-text-primary); }
+.ds-text--tone-secondary { color: var(--ds-color-text-secondary); }
+.ds-text--tone-disabled { color: var(--ds-color-text-disabled); }
+.ds-text--tone-link { color: var(--ds-color-text-link); }
+.ds-text--tone-danger { color: var(--ds-color-text-danger); }
+.ds-text--tone-success { color: var(--ds-color-text-success); }
+.ds-text--tone-inherit { color: inherit; }

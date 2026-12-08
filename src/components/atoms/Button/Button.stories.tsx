@@ -1,15 +1,10 @@
 import { expect, fn } from 'storybook/test';
 import preview from '../../../../.storybook/preview';
+import { Icon } from '../Icon';
 import { Button, type ButtonSize, type ButtonVariant } from './Button';
 import './Button.stories.css';
 
-const CartIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-    <path d="M1.5 2h2l1.6 8h7.4l1.5-5.5H4.3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    <circle cx="6" cy="13" r="1" fill="currentColor" />
-    <circle cx="12" cy="13" r="1" fill="currentColor" />
-  </svg>
-);
+const CartIcon = () => <Icon name="cart" size="small" />;
 
 const meta = preview.meta({
   component: Button,

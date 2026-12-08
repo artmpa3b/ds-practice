@@ -1,0 +1,74 @@
+.fd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--ds-typography-compact);
+  color: var(--ds-color-text-primary);
+}
+
+.fd-table th {
+  font: var(--ds-typography-caption-bold);
+  color: var(--ds-color-text-secondary);
+  text-align: left;
+}
+
+.fd-table th,
+.fd-table td {
+  padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-3) 0;
+  border-bottom: 1px solid var(--ds-color-border-default);
+}
+
+.fd-token {
+  font: var(--ds-typography-caption);
+  font-family: var(--ds-font-family-mono);
+}
+
+.fd-value {
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-secondary);
+}
+
+.fd-space {
+  display: block;
+  height: var(--ds-space-4);
+  background: var(--ds-color-background-accent);
+}
+
+.fd-box {
+  display: block;
+  width: var(--ds-size-48);
+  height: var(--ds-size-48);
+  background: var(--ds-color-background-accent);
+}
+
+.fd-box--surface {
+  background: var(--ds-color-background-surface);
+}
+
+.fd-motion {
+  display: block;
+  width: var(--ds-size-24);
+  height: var(--ds-size-24);
+  background: var(--ds-color-background-accent);
+  border-radius: var(--ds-radius-full);
+  transition: transform var(--fd-motion) var(--ds-motion-ease);
+}
+
+.fd-table tr:hover .fd-motion {
+  transform: translateX(var(--ds-space-16));
+}
+
+.fd-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: var(--ds-space-4);
+  color: var(--ds-color-icon-default);
+}
+
+.fd-icons__item {
+  display: grid;
+  gap: var(--ds-space-2);
+  justify-items: center;
+  padding: var(--ds-space-4) var(--ds-space-2);
+  background: var(--ds-color-background-surface);
+  border-radius: var(--ds-radius-8);
+}
