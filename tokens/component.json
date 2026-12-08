@@ -210,5 +210,37 @@
       "$value": "{space.6}",
       "$type": "dimension"
     }
+  },
+  "alphabet": {
+    "cell": {
+      "$value": "{size.32}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.1}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{space.3}",
+      "$type": "dimension"
+    }
+  },
+  "side-menu": {
+    "item-height": {
+      "$value": "{size.40}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "arrow": {
+      "$value": "{size.16}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.3}",
+      "$type": "dimension"
+    }
   }
 }

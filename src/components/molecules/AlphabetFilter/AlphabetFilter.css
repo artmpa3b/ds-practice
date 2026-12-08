@@ -1,0 +1,59 @@
+.ds-alphabet {
+  display: flex;
+  gap: var(--ds-alphabet-gap);
+  align-items: flex-start;
+  padding: var(--ds-alphabet-padding);
+  background: var(--ds-color-background-neutral);
+  border-radius: var(--ds-radius-4);
+}
+
+.ds-alphabet__rows {
+  display: grid;
+  gap: var(--ds-alphabet-gap);
+  min-width: 0;
+}
+
+.ds-alphabet__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-alphabet-gap);
+}
+
+.ds-alphabet__key {
+  min-width: var(--ds-alphabet-cell);
+  height: var(--ds-alphabet-cell);
+  padding: 0 var(--ds-space-2);
+  font: var(--ds-typography-compact-bold);
+  color: var(--ds-color-text-on-neutral);
+  background: transparent;
+  border: 0;
+  border-radius: var(--ds-radius-4);
+  cursor: pointer;
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-alphabet__key--all {
+  padding: 0 var(--ds-space-3);
+}
+
+.ds-alphabet__key:hover:not(:disabled, [aria-pressed='true']),
+.ds-alphabet__key[data-state='hover'] {
+  color: var(--ds-color-text-on-neutral-accent);
+}
+
+/* The ring takes the text colour, so it shows on the dark bar and on the yellow key. */
+.ds-alphabet__key:focus-visible,
+.ds-alphabet__key[data-state='focus'] {
+  outline: 2px solid currentcolor;
+  outline-offset: -4px;
+}
+
+.ds-alphabet__key[aria-pressed='true'] {
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-background-accent);
+}
+
+.ds-alphabet__key:disabled {
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}

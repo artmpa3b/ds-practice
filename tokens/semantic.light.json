@@ -91,6 +91,14 @@
         "$value": "{color.yellow.500}",
         "$type": "color"
       },
+      "on-panel": {
+        "$value": "{color.gray.0}",
+        "$type": "color"
+      },
+      "on-panel-accent": {
+        "$value": "{color.yellow.500}",
+        "$type": "color"
+      },
       "disabled": {
         "$value": "{color.gray.400}",
         "$type": "color"

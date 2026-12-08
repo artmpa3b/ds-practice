@@ -1,0 +1,79 @@
+.ds-side-menu {
+  display: grid;
+  min-width: 0;
+}
+
+.ds-side-menu__title {
+  margin: 0;
+  padding: var(--ds-space-3) var(--ds-side-menu-padding-x);
+  font: var(--ds-typography-h3);
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-surface);
+}
+
+.ds-side-menu__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-side-menu__list > li + li {
+  border-top: 1px solid var(--ds-color-background-surface);
+}
+
+.ds-side-menu__link {
+  position: relative;
+  display: flex;
+  gap: var(--ds-side-menu-gap);
+  align-items: center;
+  min-height: var(--ds-side-menu-item-height);
+  padding: var(--ds-space-2) var(--ds-side-menu-padding-x);
+  font: var(--ds-typography-compact-bold);
+  color: var(--ds-color-text-on-panel);
+  text-decoration: none;
+  background: var(--ds-color-background-panel);
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-side-menu__label {
+  flex: 1;
+}
+
+.ds-side-menu__count {
+  font: var(--ds-typography-compact);
+  color: var(--ds-color-text-on-panel-accent);
+}
+
+.ds-side-menu__link:hover,
+.ds-side-menu__link[data-state='hover'] {
+  color: var(--ds-color-text-on-panel-accent);
+}
+
+/* The ring takes the text colour, so it shows on the dark items and on the yellow one. */
+.ds-side-menu__link:focus-visible,
+.ds-side-menu__link[data-state='focus'] {
+  outline: 2px solid currentcolor;
+  outline-offset: -4px;
+}
+
+.ds-side-menu__link[aria-current='page'] {
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-background-accent);
+}
+
+.ds-side-menu__link[aria-current='page'] .ds-side-menu__count {
+  color: inherit;
+}
+
+/* The tip sits outside the item, so it points at the content and leaves the focus ring whole. */
+.ds-side-menu__link[aria-current='page']::after {
+  position: absolute;
+  top: 0;
+  right: calc(-1 * var(--ds-side-menu-arrow));
+  width: var(--ds-side-menu-arrow);
+  height: 100%;
+  background: var(--ds-color-background-accent);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  content: '';
+}
