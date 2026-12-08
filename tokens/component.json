@@ -12,6 +12,10 @@
       "large": {
         "$value": "{size.48}",
         "$type": "dimension"
+      },
+      "xlarge": {
+        "$value": "{size.64}",
+        "$type": "dimension"
       }
     },
     "padding-x": {
@@ -26,10 +30,14 @@
       "large": {
         "$value": "{space.6}",
         "$type": "dimension"
+      },
+      "xlarge": {
+        "$value": "{space.10}",
+        "$type": "dimension"
       }
     },
     "radius": {
-      "$value": "{radius.8}",
+      "$value": "{radius.4}",
       "$type": "dimension"
     },
     "gap": {
@@ -39,6 +47,10 @@
   },
   "field": {
     "height": {
+      "small": {
+        "$value": "{size.32}",
+        "$type": "dimension"
+      },
       "medium": {
         "$value": "{size.40}",
         "$type": "dimension"
@@ -53,7 +65,7 @@
       "$type": "dimension"
     },
     "radius": {
-      "$value": "{radius.8}",
+      "$value": "{radius.4}",
       "$type": "dimension"
     },
     "gap": {

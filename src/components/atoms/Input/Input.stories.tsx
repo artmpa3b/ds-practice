@@ -48,6 +48,11 @@ const StateGrid = ({ size }: { size: InputSize }) => (
   </div>
 );
 
+export const Small = meta.story({
+  render: () => <StateGrid size="small" />,
+  parameters: { controls: { disable: true } },
+});
+
 export const Medium = meta.story({
   render: () => <StateGrid size="medium" />,
   parameters: { controls: { disable: true } },

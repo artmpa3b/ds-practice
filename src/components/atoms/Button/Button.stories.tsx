@@ -23,7 +23,7 @@ export const Playground = meta.story({
   },
 });
 
-const sizes: ButtonSize[] = ['small', 'medium', 'large'];
+const sizes: ButtonSize[] = ['small', 'medium', 'large', 'xlarge'];
 const states = ['Default', 'Hover', 'Focus', 'Disabled', 'Loading'] as const;
 type State = (typeof states)[number];
 

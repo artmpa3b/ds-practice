@@ -56,6 +56,10 @@
       "danger": {
         "$value": "{color.red.500}",
         "$type": "color"
+      },
+      "panel": {
+        "$value": "{color.gray.800}",
+        "$type": "color"
       }
     },
     "text": {

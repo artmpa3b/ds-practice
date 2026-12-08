@@ -1,7 +1,13 @@
 .sb-surface {
   min-height: 100vh;
+  background: var(--ds-color-background-surface);
   padding: var(--ds-space-6);
   color: var(--ds-color-text-primary);
+}
+
+/* Gray page behind the cards. Only page titles go on it. */
+.sb-surface[data-background='page'] {
+  background: var(--ds-color-background-page);
 }
 
 /* Docs previews: at least 300 px high, content centred on both axes, grows with taller content. */

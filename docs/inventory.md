@@ -160,6 +160,12 @@ what the mockups show.
 
 ### Fix to match the mockups
 
+Status: items 1–6 are done. The page is `gray.200`, `border.default` is a
+new `gray.300` so that lines stay visible on the page, and the dark panel is a
+new `gray.750` behind `background.panel`. The gray page does not give 4.5 : 1
+to secondary text, links or status colours, so only page titles go on it.
+Items 7 and 8 come with phase 3.
+
 1. **Page background.** The mockups put white cards on a gray page
    (`#dfdfdf`). Add a page token that maps to `gray.200` and keep
    `surface` white. Cards then need no border to stand out.

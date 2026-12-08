@@ -14,8 +14,15 @@ Switch the theme in the toolbar: the semantic swatches change, primitives stay t
   <ColorItem title="surface" subtitle="--ds-color-background-surface" colors={{ surface: 'var(--ds-color-background-surface)' }} />
   <ColorItem title="accent" subtitle="--ds-color-background-accent" colors={{ default: 'var(--ds-color-background-accent)', hover: 'var(--ds-color-background-accent-hover)' }} />
   <ColorItem title="neutral" subtitle="--ds-color-background-neutral" colors={{ default: 'var(--ds-color-background-neutral)', hover: 'var(--ds-color-background-neutral-hover)' }} />
+  <ColorItem title="panel" subtitle="--ds-color-background-panel" colors={{ panel: 'var(--ds-color-background-panel)' }} />
   <ColorItem title="disabled" subtitle="--ds-color-background-disabled" colors={{ disabled: 'var(--ds-color-background-disabled)' }} />
 </ColorPalette>
+
+### Where content goes
+
+- **page** is the gray area behind the cards. Put only page titles on it, in `text.primary`. Secondary text, links and status colours do not reach 4.5 : 1 on it.
+- **surface** is the white card. All other content goes here.
+- **panel** is the dark block inside a card or sidebar: checkout steps, the order summary, info messages. Use `text.on-neutral` and the accent on it.
 
 ## Semantic: text
 
@@ -28,5 +35,5 @@ Switch the theme in the toolbar: the semantic swatches change, primitives stay t
 
 <ColorPalette>
   <ColorItem title="yellow" subtitle="--ds-color-yellow-*" colors={Object.fromEntries([100, 300, 500, 600, 700].map((n) => [n, `var(--ds-color-yellow-${n})`]))} />
-  <ColorItem title="gray" subtitle="--ds-color-gray-*" colors={Object.fromEntries([0, 50, 100, 200, 400, 500, 700, 800, 900, 950].map((n) => [n, `var(--ds-color-gray-${n})`]))} />
+  <ColorItem title="gray" subtitle="--ds-color-gray-*" colors={Object.fromEntries([0, 50, 100, 200, 300, 400, 500, 700, 750, 800, 900, 950].map((n) => [n, `var(--ds-color-gray-${n})`]))} />
 </ColorPalette>
