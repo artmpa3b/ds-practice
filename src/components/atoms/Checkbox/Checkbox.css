@@ -1,0 +1,81 @@
+.ds-checkbox {
+  position: relative;
+  display: inline-flex;
+  gap: var(--ds-space-2);
+  align-items: center;
+  font: var(--ds-typography-compact);
+  color: var(--ds-color-text-primary);
+  cursor: pointer;
+}
+
+/* The native input stays in the page for keyboard and screen readers, on top of the box. */
+.ds-checkbox__input {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--ds-checkbox-size);
+  height: var(--ds-checkbox-size);
+  margin: auto 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ds-checkbox__box {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--ds-checkbox-size);
+  height: var(--ds-checkbox-size);
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-background-field);
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-checkbox-radius);
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-checkbox__check,
+.ds-checkbox__dash {
+  display: none;
+  grid-area: 1 / 1;
+}
+
+.ds-checkbox:hover .ds-checkbox__box,
+.ds-checkbox[data-state='hover'] .ds-checkbox__box {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-checkbox__input:focus-visible + .ds-checkbox__box,
+.ds-checkbox[data-state='focus'] .ds-checkbox__box {
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-checkbox__input:checked + .ds-checkbox__box,
+.ds-checkbox__input:indeterminate + .ds-checkbox__box {
+  background: var(--ds-color-background-accent);
+  border-color: var(--ds-color-background-accent);
+}
+
+.ds-checkbox:hover .ds-checkbox__input:checked + .ds-checkbox__box,
+.ds-checkbox[data-state='hover'] .ds-checkbox__input:checked + .ds-checkbox__box,
+.ds-checkbox:hover .ds-checkbox__input:indeterminate + .ds-checkbox__box,
+.ds-checkbox[data-state='hover'] .ds-checkbox__input:indeterminate + .ds-checkbox__box {
+  background: var(--ds-color-background-accent-hover);
+  border-color: var(--ds-color-background-accent-hover);
+}
+
+.ds-checkbox__input:checked:not(:indeterminate) + .ds-checkbox__box .ds-checkbox__check,
+.ds-checkbox__input:indeterminate + .ds-checkbox__box .ds-checkbox__dash {
+  display: block;
+}
+
+.ds-checkbox[data-disabled] {
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-checkbox[data-disabled] .ds-checkbox__box,
+.ds-checkbox[data-disabled] .ds-checkbox__input:checked + .ds-checkbox__box,
+.ds-checkbox[data-disabled] .ds-checkbox__input:indeterminate + .ds-checkbox__box {
+  color: var(--ds-color-text-disabled);
+  background: var(--ds-color-background-disabled);
+  border-color: transparent;
+}

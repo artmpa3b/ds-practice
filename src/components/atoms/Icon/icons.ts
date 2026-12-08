@@ -1,4 +1,5 @@
 import {
+  IconAlertCircle,
   IconArrowUp,
   IconBell,
   IconBook,
@@ -12,6 +13,7 @@ import {
   IconDeviceGamepad2,
   IconDisc,
   IconDownload,
+  IconExternalLink,
   IconEye,
   IconGift,
   IconHeart,
@@ -21,6 +23,7 @@ import {
   IconMail,
   IconMapPin,
   IconMessageCircle,
+  IconMinus,
   IconMovie,
   IconMusic,
   IconPercentage,
@@ -39,6 +42,7 @@ import {
  * reviewable and one import swap replaces the whole set.
  */
 export const icons = {
+  alert: IconAlertCircle,
   'arrow-up': IconArrowUp,
   bell: IconBell,
   book: IconBook,
@@ -51,6 +55,7 @@ export const icons = {
   close: IconX,
   disc: IconDisc,
   download: IconDownload,
+  'external-link': IconExternalLink,
   eye: IconEye,
   facebook: IconBrandFacebook,
   gamepad: IconDeviceGamepad2,
@@ -62,6 +67,7 @@ export const icons = {
   mail: IconMail,
   'map-pin': IconMapPin,
   message: IconMessageCircle,
+  minus: IconMinus,
   movie: IconMovie,
   music: IconMusic,
   percent: IconPercentage,

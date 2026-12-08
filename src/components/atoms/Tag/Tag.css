@@ -1,0 +1,64 @@
+.ds-tag {
+  display: inline-flex;
+  gap: var(--ds-space-1);
+  align-items: center;
+  height: var(--ds-tag-height-small);
+  padding: 0 var(--ds-tag-padding-x-small);
+  font: var(--ds-typography-caption-bold);
+  white-space: nowrap;
+  border-radius: var(--ds-tag-radius);
+}
+
+.ds-tag--medium {
+  height: var(--ds-tag-height-medium);
+  padding: 0 var(--ds-tag-padding-x-medium);
+  font: var(--ds-typography-compact-bold);
+}
+
+/* The remove button sits inside the pill, so the end padding shrinks to keep it round. */
+.ds-tag--removable {
+  padding-inline-end: var(--ds-space-1);
+}
+
+.ds-tag--neutral {
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-neutral-subtle);
+}
+
+.ds-tag--accent {
+  color: var(--ds-color-text-on-accent-subtle);
+  background: var(--ds-color-background-accent-subtle);
+}
+
+.ds-tag--success {
+  color: var(--ds-color-text-success);
+  background: var(--ds-color-background-success-subtle);
+}
+
+.ds-tag--danger {
+  color: var(--ds-color-text-on-danger-subtle);
+  background: var(--ds-color-background-danger-subtle);
+}
+
+.ds-tag__remove {
+  display: inline-grid;
+  place-items: center;
+  padding: var(--ds-space-0);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ds-radius-full);
+  cursor: pointer;
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-tag__remove:hover,
+.ds-tag__remove[data-state='hover'] {
+  background: var(--ds-color-background-ghost-hover);
+}
+
+.ds-tag__remove:focus-visible,
+.ds-tag__remove[data-state='focus'] {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}

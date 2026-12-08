@@ -11,3 +11,33 @@
   justify-content: center;
   min-height: 300px;
 }
+
+.sb-grid {
+  border-collapse: separate;
+  border-spacing: var(--ds-space-4) var(--ds-space-3);
+}
+
+.sb-grid th {
+  font-size: var(--ds-font-size-12);
+  font-weight: var(--ds-font-weight-regular);
+  color: var(--ds-color-text-secondary);
+  text-align: left;
+}
+
+/* Field grids: a label column, then one column per variant. */
+.sb-field-grid {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(200px, 260px));
+  gap: var(--ds-space-4) var(--ds-space-6);
+  align-items: start;
+}
+
+.sb-field-grid__row {
+  display: contents;
+}
+
+.sb-field-grid__head {
+  padding-top: var(--ds-space-6);
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-secondary);
+}

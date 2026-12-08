@@ -2,7 +2,6 @@ import { expect, fn } from 'storybook/test';
 import preview from '../../../../.storybook/preview';
 import { Icon } from '../Icon';
 import { Button, type ButtonSize, type ButtonVariant } from './Button';
-import './Button.stories.css';
 
 const CartIcon = () => <Icon name="cart" size="small" />;
 

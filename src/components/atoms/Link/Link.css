@@ -1,0 +1,40 @@
+/* A link takes its size from the text around it; only colour and the line are its own. */
+.ds-link {
+  display: inline-flex;
+  gap: var(--ds-space-1);
+  align-items: center;
+  font: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  border-radius: var(--ds-radius-4);
+  cursor: pointer;
+  transition: var(--ds-transition-interactive), text-decoration-color var(--ds-motion-interactive) var(--ds-motion-ease);
+}
+
+.ds-link--default {
+  color: var(--ds-color-text-link);
+  text-decoration-color: transparent;
+}
+
+.ds-link--default:hover,
+.ds-link--default[data-state='hover'] {
+  text-decoration-color: currentcolor;
+}
+
+.ds-link--subtle {
+  color: inherit;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--ds-color-border-strong);
+}
+
+.ds-link--subtle:hover,
+.ds-link--subtle[data-state='hover'] {
+  text-decoration-color: currentcolor;
+}
+
+.ds-link:focus-visible,
+.ds-link[data-state='focus'] {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}

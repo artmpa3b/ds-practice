@@ -1,0 +1,25 @@
+.ds-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--ds-badge-height);
+  height: var(--ds-badge-height);
+  padding: 0 var(--ds-badge-padding-x);
+  font: var(--ds-typography-caption-bold);
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--ds-radius-full);
+}
+
+.ds-badge--neutral {
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-neutral-subtle);
+}
+
+.ds-badge--accent {
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-background-accent);
+}
+
+.ds-badge--danger {
+  color: var(--ds-color-text-on-danger);
+  background: var(--ds-color-background-danger);
+}
