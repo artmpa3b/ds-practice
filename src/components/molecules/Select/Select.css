@@ -1,0 +1,142 @@
+.ds-select {
+  display: grid;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+
+.ds-select__label {
+  font: var(--ds-typography-compact-bold);
+  color: var(--ds-color-text-primary);
+}
+
+.ds-select__control {
+  display: flex;
+  gap: var(--ds-field-gap);
+  align-items: center;
+  width: 100%;
+  height: var(--ds-field-height-medium);
+  padding: 0 var(--ds-field-padding-x);
+  font: var(--ds-typography-body);
+  color: var(--ds-color-text-primary);
+  text-align: left;
+  background: var(--ds-color-background-field);
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-field-radius);
+  cursor: pointer;
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-select--small .ds-select__control {
+  height: var(--ds-field-height-small);
+  font: var(--ds-typography-compact);
+}
+
+.ds-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-select__value--placeholder {
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-select__chevron {
+  flex-shrink: 0;
+  color: var(--ds-color-icon-secondary);
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-select__control[aria-expanded='true'] .ds-select__chevron {
+  transform: rotate(180deg);
+}
+
+.ds-select__control:hover,
+.ds-select[data-state='hover'] .ds-select__control {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-select__control:focus-visible,
+.ds-select__control[aria-expanded='true'],
+.ds-select[data-state='focus'] .ds-select__control {
+  border-color: var(--ds-color-border-focus);
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-select--error .ds-select__control,
+.ds-select--error .ds-select__control:hover {
+  border-color: var(--ds-color-border-danger);
+}
+
+.ds-select[data-disabled] .ds-select__control {
+  color: var(--ds-color-text-disabled);
+  background: var(--ds-color-background-disabled);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+.ds-select[data-disabled] .ds-select__chevron {
+  color: var(--ds-color-text-disabled);
+}
+
+/* The list is a popover: it clears the browser box and draws the same panel as the Menu. */
+.ds-select__list {
+  inset: auto;
+  max-height: calc(var(--ds-menu-item-height) * 8 + var(--ds-menu-padding) * 2);
+  margin: 0;
+  padding: var(--ds-menu-padding);
+  overflow-y: auto;
+  color: var(--ds-color-text-primary);
+  list-style: none;
+  background: var(--ds-color-background-surface);
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-menu-radius);
+  box-shadow: var(--ds-shadow-elevation-2);
+}
+
+.ds-select__option {
+  display: flex;
+  gap: var(--ds-space-2);
+  align-items: center;
+  min-height: var(--ds-menu-item-height);
+  padding: 0 var(--ds-menu-item-padding-x);
+  font: var(--ds-typography-compact);
+  border-radius: var(--ds-menu-radius);
+  cursor: pointer;
+}
+
+.ds-select__option-label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.ds-select__option[aria-selected='true'] {
+  font: var(--ds-typography-compact-bold);
+}
+
+/* The active option is where the keyboard is. It needs the ring as well as the fill. */
+.ds-select__option[data-active] {
+  background: var(--ds-color-background-ghost-hover);
+  box-shadow: var(--ds-focus-ring-inset);
+}
+
+.ds-select__option[aria-disabled='true'] {
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-select__message {
+  display: flex;
+  gap: var(--ds-space-1);
+  align-items: center;
+  margin: 0;
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-select__message--error {
+  color: var(--ds-color-text-danger);
+}

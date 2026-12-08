@@ -24,7 +24,7 @@ const stateProps = (state: State) => ({
 
 const columns = [
   { name: 'empty', props: {} },
-  { name: 'filled', props: { defaultValue: 'sinelnikov@example.com' } },
+  { name: 'filled', props: { defaultValue: 'alex@example.com' } },
   { name: 'with icon', props: { icon: 'search' as const, label: 'Search', placeholder: 'Search products' } },
 ];
 
@@ -65,12 +65,12 @@ export const Large = meta.story({
 
 export const ErrorState = meta.story({
   name: 'Error',
-  args: { defaultValue: 'sinelnikov@', error: 'Enter an email like name@example.com' },
+  args: { defaultValue: 'alex@', error: 'Enter an email like name@example.com' },
   play: async ({ canvas, userEvent }) => {
     const field = canvas.getByRole('textbox', { name: 'Email' });
     await expect(field).toBeInvalid();
     await expect(field).toHaveAccessibleDescription('Enter an email like name@example.com');
     await userEvent.type(field, 'example.com');
-    await expect(field).toHaveValue('sinelnikov@example.com');
+    await expect(field).toHaveValue('alex@example.com');
   },
 });
