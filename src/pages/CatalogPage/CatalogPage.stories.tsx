@@ -1,5 +1,5 @@
 import { expect, waitFor, within } from 'storybook/test';
-import { catalogProducts, categories } from '../../../.storybook/fixtures';
+import { catalogProducts, categories, storeFooter, storeHeader } from '../../../.storybook/fixtures';
 import preview from '../../../.storybook/preview';
 import { CatalogPage } from './CatalogPage';
 
@@ -17,28 +17,8 @@ const meta = preview.meta({
     ],
     categories,
     currentCategory: 'games',
-    header: {
-      links: [
-        { label: 'Our shops', href: '#shops' },
-        { label: 'About', href: '#about' },
-        { label: 'News', href: '#news' },
-        { label: 'Help', href: '#help' },
-      ],
-      city: { name: 'Riverside', onChange: () => {} },
-      phone: '8 (800) 555-01-23',
-      cart: { count: 3, href: '#cart' },
-      user: { name: 'Alex Morgan', onLogOut: () => {} },
-    },
-    footer: {
-      copyright: '© 2012–2026 eStore',
-      legal: 'All rights reserved.',
-      phone: '8 (800) 555-01-23',
-      socials: [
-        { label: 'Facebook', href: '#facebook', icon: 'facebook' },
-        { label: 'X', href: '#x', icon: 'x' },
-        { label: 'Telegram', href: '#telegram', icon: 'telegram' },
-      ],
-    },
+    header: storeHeader,
+    footer: storeFooter,
   },
 });
 

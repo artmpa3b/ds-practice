@@ -1,0 +1,145 @@
+/* The step title tells where the person is; it takes focus when the step changes. */
+.ds-checkout__title:focus {
+  outline: none;
+}
+
+.ds-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: var(--ds-page-gap);
+  align-items: start;
+}
+
+.ds-checkout__main {
+  display: grid;
+  gap: var(--ds-page-gap);
+  min-width: 0;
+}
+
+.ds-checkout__card {
+  background: var(--ds-color-background-surface);
+}
+
+.ds-checkout__payment .ds-payment-options__legend {
+  padding: var(--ds-space-6) var(--ds-space-6) 0;
+}
+
+.ds-checkout__actions {
+  display: grid;
+  gap: var(--ds-space-3);
+  justify-items: center;
+  padding: var(--ds-space-6);
+}
+
+.ds-checkout__error {
+  display: flex;
+  gap: var(--ds-space-1);
+  align-items: center;
+  margin: 0;
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-danger);
+}
+
+/* The details of the selected method, yellow on the dark panel. */
+.ds-checkout__notice {
+  display: flex;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-6);
+  font: var(--ds-typography-compact);
+  color: var(--ds-color-text-on-panel-accent);
+  background: var(--ds-color-background-panel);
+}
+
+.ds-checkout__notice p {
+  margin: 0;
+}
+
+.ds-checkout__notice-title {
+  margin-bottom: var(--ds-space-1);
+  font: var(--ds-typography-compact-bold);
+}
+
+.ds-checkout__notice-icon {
+  flex-shrink: 0;
+}
+
+.ds-checkout__agreements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-3) var(--ds-space-8);
+  padding: var(--ds-space-4) var(--ds-space-6);
+  border-top: 1px solid var(--ds-color-border-default);
+  border-bottom: 1px solid var(--ds-color-border-default);
+}
+
+.ds-checkout__agreements .ds-checkout__error {
+  flex-basis: 100%;
+}
+
+.ds-checkout__pay {
+  display: grid;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-6);
+}
+
+.ds-checkout__pay-button {
+  width: 100%;
+}
+
+.ds-checkout__secure {
+  display: flex;
+  gap: var(--ds-space-1);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font: var(--ds-typography-caption-bold);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-checkout__aside {
+  min-width: 0;
+}
+
+.ds-checkout__contacts {
+  background: var(--ds-color-background-surface);
+}
+
+.ds-checkout__contacts-heading {
+  margin: 0;
+  padding: var(--ds-space-6);
+  font: var(--ds-typography-h3);
+  color: var(--ds-color-text-primary);
+  text-align: center;
+}
+
+.ds-checkout__details {
+  display: grid;
+  gap: var(--ds-space-4);
+  margin: 0;
+  padding: var(--ds-space-6);
+  font: var(--ds-typography-compact);
+  color: var(--ds-color-text-primary);
+}
+
+.ds-checkout__details dt {
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-checkout__details dd {
+  margin: 0;
+}
+
+.ds-checkout__comment {
+  padding: var(--ds-space-3);
+  white-space: pre-line;
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-4);
+}
+
+/* One column on a narrow screen: the order panel goes under the step. */
+@media (width < 960px) {
+  .ds-checkout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

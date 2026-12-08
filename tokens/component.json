@@ -366,5 +366,57 @@
       "$value": "{space.6}",
       "$type": "dimension"
     }
+  },
+  "payment-option": {
+    "padding": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.3}",
+      "$type": "dimension"
+    }
+  },
+  "customer-strip": {
+    "padding-y": {
+      "$value": "{space.3}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.3}",
+      "$type": "dimension"
+    }
+  },
+  "order-summary": {
+    "padding": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.1}",
+      "$type": "dimension"
+    }
+  },
+  "cart-review": {
+    "thumb": {
+      "$value": "{size.64}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.6}",
+      "$type": "dimension"
+    },
+    "padding-y": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.4}",
+      "$type": "dimension"
+    }
   }
 }

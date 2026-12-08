@@ -1,0 +1,160 @@
+.ds-payment-options {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ds-payment-options__legend {
+  margin-bottom: var(--ds-space-4);
+  padding: 0;
+  font: var(--ds-typography-h3);
+  color: var(--ds-color-text-primary);
+}
+
+/* The tiles share 1 px lines. Each tile draws its right and bottom line; the grid clips the last column's right line. */
+.ds-payment-options__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  overflow: hidden;
+  border-top: 1px solid var(--ds-color-border-default);
+}
+
+.ds-payment-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--ds-payment-option-gap);
+  align-content: start;
+  margin-right: -1px;
+  padding: var(--ds-payment-option-padding);
+  padding-bottom: calc(var(--ds-payment-option-padding) + var(--ds-radio-size) + var(--ds-space-2));
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-inset);
+  border-right: 1px solid var(--ds-color-border-default);
+  border-bottom: 1px solid var(--ds-color-border-default);
+  cursor: pointer;
+  transition: var(--ds-transition-interactive);
+}
+
+/* The native radio covers the whole tile, so a click anywhere selects it. */
+.ds-payment-option__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ds-payment-option__icon {
+  color: var(--ds-color-icon-secondary);
+}
+
+.ds-payment-option__text {
+  display: grid;
+  gap: var(--ds-space-1);
+}
+
+.ds-payment-option__label {
+  font: var(--ds-typography-compact-bold);
+}
+
+.ds-payment-option__description {
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-payment-option__radio {
+  position: absolute;
+  right: var(--ds-payment-option-padding);
+  bottom: var(--ds-payment-option-padding);
+  display: grid;
+  place-items: center;
+  width: var(--ds-radio-size);
+  height: var(--ds-radio-size);
+  background: var(--ds-color-background-field);
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-full);
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-payment-option__dot {
+  display: none;
+  width: var(--ds-radio-dot);
+  height: var(--ds-radio-dot);
+  background: var(--ds-color-text-on-accent);
+  border-radius: var(--ds-radius-full);
+}
+
+/* Hover lifts the tile onto white, above its neighbours. */
+.ds-payment-option:hover,
+.ds-payment-option[data-state='hover'] {
+  z-index: 1;
+  background: var(--ds-color-background-surface);
+  box-shadow: var(--ds-shadow-elevation-2);
+}
+
+.ds-payment-option:hover .ds-payment-option__radio,
+.ds-payment-option[data-state='hover'] .ds-payment-option__radio {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-payment-option:has(:focus-visible),
+.ds-payment-option[data-state='focus'] {
+  z-index: 2;
+  box-shadow: var(--ds-focus-ring-inset);
+}
+
+.ds-payment-option:has(:checked) {
+  background: var(--ds-color-background-surface);
+}
+
+.ds-payment-option:has(:checked) .ds-payment-option__icon {
+  color: var(--ds-color-icon-default);
+}
+
+/* Yellow circle with a dark dot, as in Radio: a yellow dot on white would be below 3:1. */
+.ds-payment-option:has(:checked) .ds-payment-option__radio {
+  background: var(--ds-color-background-accent);
+  border-color: var(--ds-color-background-accent);
+}
+
+.ds-payment-option:has(:checked) .ds-payment-option__dot {
+  display: block;
+}
+
+.ds-payment-option[data-disabled] {
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ds-payment-option[data-disabled]:hover {
+  background: var(--ds-color-background-inset);
+}
+
+.ds-payment-option[data-disabled] .ds-payment-option__icon,
+.ds-payment-option[data-disabled] .ds-payment-option__description {
+  color: var(--ds-color-text-disabled);
+}
+
+.ds-payment-option[data-disabled] .ds-payment-option__radio {
+  background: var(--ds-color-background-disabled);
+  border-color: transparent;
+}
+
+/* One column on a phone: the radio moves to the right of the text, so a tile stays short. */
+@media (width < 640px) {
+  .ds-payment-option {
+    padding-right: calc(var(--ds-payment-option-padding) * 2 + var(--ds-radio-size));
+    padding-bottom: var(--ds-payment-option-padding);
+  }
+
+  .ds-payment-option__radio {
+    top: 50%;
+    bottom: auto;
+    translate: 0 -50%;
+  }
+}
