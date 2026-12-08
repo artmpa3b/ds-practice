@@ -1,0 +1,88 @@
+.ds-accordion {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+
+.ds-accordion__summary {
+  display: flex;
+  gap: var(--ds-accordion-gap);
+  align-items: flex-start;
+  width: fit-content;
+  font: var(--ds-typography-compact);
+  color: var(--ds-color-text-primary);
+  list-style: none;
+  border-radius: var(--ds-radius-4);
+  cursor: pointer;
+}
+
+.ds-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.ds-accordion__toggle {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--ds-accordion-toggle-size);
+  height: var(--ds-accordion-toggle-size);
+  color: var(--ds-color-icon-secondary);
+  background: var(--ds-color-background-surface);
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-4);
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-accordion__toggle .ds-icon {
+  transition: transform var(--ds-motion-interactive) var(--ds-motion-ease);
+}
+
+/* The title is dashed, the sign for "opens here" rather than "goes to another page". */
+.ds-accordion__title {
+  padding-top: 1px;
+  text-decoration: underline dashed;
+  text-underline-offset: 0.25em;
+}
+
+.ds-accordion__summary:hover .ds-accordion__toggle,
+.ds-accordion__item[data-state='hover'] .ds-accordion__toggle {
+  border-color: var(--ds-color-border-strong-hover);
+}
+
+.ds-accordion__summary:hover .ds-accordion__title,
+.ds-accordion__item[data-state='hover'] .ds-accordion__title {
+  color: var(--ds-color-text-link);
+}
+
+.ds-accordion__summary:focus-visible,
+.ds-accordion__item[data-state='focus'] .ds-accordion__summary {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.ds-accordion__item[open] .ds-accordion__toggle {
+  color: var(--ds-color-text-on-accent);
+  background: var(--ds-color-background-accent);
+  border-color: var(--ds-color-background-accent);
+}
+
+.ds-accordion__item[open] .ds-accordion__toggle .ds-icon {
+  transform: rotate(90deg);
+}
+
+.ds-accordion__item[open] .ds-accordion__title {
+  text-decoration: none;
+}
+
+.ds-accordion__body {
+  padding: var(--ds-space-2) 0 0 calc(var(--ds-accordion-toggle-size) + var(--ds-accordion-gap));
+  font: var(--ds-typography-compact);
+  color: var(--ds-color-text-primary);
+}
+
+.ds-accordion__body > :first-child {
+  margin-top: 0;
+}
+
+.ds-accordion__body > :last-child {
+  margin-bottom: 0;
+}
