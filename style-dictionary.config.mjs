@@ -4,7 +4,7 @@ const buildPath = 'src/styles/generated/';
 
 // Light theme also carries primitives and component tokens, so it is the full set.
 const light = new StyleDictionary({
-  source: ['tokens/primitives.json', 'tokens/component.json', 'tokens/semantic.light.json'],
+  source: ['tokens/primitives.json', 'tokens/semantic.base.json', 'tokens/component.json', 'tokens/semantic.light.json'],
   platforms: {
     css: {
       transformGroup: 'css',
@@ -25,7 +25,7 @@ const light = new StyleDictionary({
 const dark = new StyleDictionary({
   // References to primitives are filtered out on purpose: the light file defines them.
   log: { warnings: 'disabled' },
-  include: ['tokens/primitives.json', 'tokens/component.json'],
+  include: ['tokens/primitives.json', 'tokens/semantic.base.json', 'tokens/component.json'],
   source: ['tokens/semantic.dark.json'],
   platforms: {
     css: {

@@ -1,0 +1,13 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable, TypeRow } from './blocks';
+
+<Meta title="Typography" />
+
+# Typography
+
+Font: **Inter**. One style token holds weight, size, line height and family: `font: var(--ds-typography-h1)`.
+In code use the `Text` atom. A component of one height uses one text style.
+
+<TokenTable>
+  {['display', 'h1', 'h2', 'h3', 'body', 'body-bold', 'compact', 'compact-bold', 'caption', 'caption-bold'].map((name) => <TypeRow key={name} name={name} />)}
+</TokenTable>

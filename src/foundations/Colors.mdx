@@ -21,12 +21,12 @@ Switch the theme in the toolbar: the semantic swatches change, primitives stay t
 
 <ColorPalette>
   <ColorItem title="primary / secondary" subtitle="--ds-color-text-*" colors={{ primary: 'var(--ds-color-text-primary)', secondary: 'var(--ds-color-text-secondary)', disabled: 'var(--ds-color-text-disabled)' }} />
-  <ColorItem title="link / danger" subtitle="--ds-color-text-*" colors={{ link: 'var(--ds-color-text-link)', danger: 'var(--ds-color-text-danger)' }} />
+  <ColorItem title="link / danger / success" subtitle="--ds-color-text-*" colors={{ link: 'var(--ds-color-text-link)', danger: 'var(--ds-color-text-danger)', success: 'var(--ds-color-text-success)' }} />
 </ColorPalette>
 
 ## Primitives
 
 <ColorPalette>
-  <ColorItem title="yellow" subtitle="--ds-color-yellow-*" colors={{ 100: '#fff4d1', 300: '#ffd75c', 500: '#ffbe00', 600: '#f0a800', 700: '#c98a00' }} />
-  <ColorItem title="gray" subtitle="--ds-color-gray-*" colors={{ 0: '#ffffff', 50: '#f7f7f7', 100: '#ececec', 200: '#dcdcdc', 400: '#9d9d9d', 500: '#6f6f6f', 700: '#3c3c3c', 900: '#1c1c1c', 950: '#121212' }} />
+  <ColorItem title="yellow" subtitle="--ds-color-yellow-*" colors={Object.fromEntries([100, 300, 500, 600, 700].map((n) => [n, `var(--ds-color-yellow-${n})`]))} />
+  <ColorItem title="gray" subtitle="--ds-color-gray-*" colors={Object.fromEntries([0, 50, 100, 200, 400, 500, 700, 800, 900, 950].map((n) => [n, `var(--ds-color-gray-${n})`]))} />
 </ColorPalette>

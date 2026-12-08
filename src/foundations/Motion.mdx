@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { MotionRow, TokenTable } from './blocks';
+
+<Meta title="Motion" />
+
+# Motion
+
+Fast and quiet: only a change of state animates, no longer than 300 ms, and content is never blocked.
+With `prefers-reduced-motion: reduce` every duration drops to almost zero. Hover a row to play it.
+
+<TokenTable>
+  <MotionRow token="--ds-motion-interactive" />
+  <MotionRow token="--ds-motion-enter" />
+  <MotionRow token="--ds-duration-slow" />
+</TokenTable>
+
+| Token | Use |
+|---|---|
+| `--ds-motion-interactive` | Hover, focus, press: buttons, tabs, links |
+| `--ds-motion-enter` | Menus, tooltips and dialogs appear |
+| `--ds-motion-ease` | The curve for both |
+| `--ds-transition-interactive` | The ready transition for every clickable element |
