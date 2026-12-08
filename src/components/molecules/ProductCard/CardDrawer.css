@@ -1,0 +1,47 @@
+.ds-card-drawer-host {
+  transition: box-shadow var(--ds-motion-interactive) var(--ds-motion-ease);
+}
+
+.ds-card-drawer-host:hover,
+.ds-card-drawer-host:focus-within,
+.ds-card-drawer-host[data-state='hover'] {
+  box-shadow: var(--ds-shadow-elevation-3);
+}
+
+/* The drawer is part of the card. Opening it makes the card taller, so the cards below move down and keep their gap. */
+.ds-card-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--ds-motion-interactive) var(--ds-motion-ease),
+    visibility var(--ds-motion-interactive) var(--ds-motion-ease);
+}
+
+.ds-card-drawer-host:hover .ds-card-drawer,
+.ds-card-drawer-host:focus-within .ds-card-drawer,
+.ds-card-drawer-host[data-state='hover'] .ds-card-drawer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.ds-card-drawer__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ds-card-drawer__content {
+  display: grid;
+  gap: var(--ds-space-3);
+  padding: var(--ds-product-card-padding);
+  color: var(--ds-color-text-on-panel);
+  background: var(--ds-color-background-panel);
+}
+
+/* Touch screens have no hover, so the drawer stays open. */
+@media (hover: none) {
+  .ds-card-drawer {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}

@@ -1,0 +1,139 @@
+.ds-attached-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  color: var(--ds-color-text-primary);
+  background: var(--ds-color-background-surface);
+  border-radius: var(--ds-radius-4);
+}
+
+/* Two hinges join the card to the product card above it, across the column gap. */
+.ds-attached-card::before,
+.ds-attached-card::after {
+  position: absolute;
+  top: calc(-1 * var(--ds-attached-card-hinge));
+  width: var(--ds-space-1);
+  height: var(--ds-attached-card-hinge);
+  background: var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-full);
+  content: '';
+}
+
+.ds-attached-card::before {
+  left: var(--ds-space-3);
+}
+
+.ds-attached-card::after {
+  right: var(--ds-space-3);
+}
+
+.ds-attached-card__caption {
+  margin: 0;
+  padding: var(--ds-product-card-padding) var(--ds-product-card-padding) 0;
+  font: var(--ds-typography-caption-bold);
+}
+
+.ds-attached-card--gift .ds-attached-card__caption {
+  color: var(--ds-color-text-danger);
+}
+
+.ds-attached-card--recommended .ds-attached-card__caption {
+  color: var(--ds-color-text-success);
+}
+
+.ds-attached-card--bundle .ds-attached-card__caption {
+  color: var(--ds-color-text-link);
+}
+
+.ds-attached-card__items {
+  display: grid;
+  gap: var(--ds-attached-card-gap);
+  margin: 0;
+  padding: var(--ds-attached-card-gap) var(--ds-product-card-padding) var(--ds-product-card-padding);
+  list-style: none;
+}
+
+.ds-attached-card__item {
+  display: grid;
+  gap: var(--ds-attached-card-gap);
+}
+
+.ds-attached-card__product {
+  display: grid;
+  grid-template-columns: var(--ds-attached-card-image) 1fr;
+  gap: var(--ds-attached-card-gap);
+  align-items: start;
+}
+
+.ds-attached-card__image {
+  display: grid;
+  place-items: center;
+  width: var(--ds-attached-card-image);
+  height: var(--ds-attached-card-image);
+}
+
+.ds-attached-card__image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.ds-attached-card__text {
+  display: grid;
+  gap: var(--ds-space-1);
+  justify-items: start;
+  min-width: 0;
+}
+
+.ds-attached-card__meta {
+  margin: 0;
+  font: var(--ds-typography-caption);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-attached-card__title {
+  font: var(--ds-typography-compact-bold);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--ds-radius-4);
+}
+
+.ds-attached-card__title:hover {
+  text-decoration: underline;
+}
+
+.ds-attached-card__title:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+/* The plus and equals signs sit under the pictures, between the items and before the total. */
+.ds-attached-card__sign {
+  display: grid;
+  place-items: center;
+  width: var(--ds-attached-card-sign);
+  height: var(--ds-attached-card-sign);
+  margin-left: calc((var(--ds-attached-card-image) - var(--ds-attached-card-sign)) / 2);
+  font: var(--ds-typography-compact-bold);
+  color: var(--ds-color-icon-secondary);
+  border: 1px solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-full);
+}
+
+.ds-attached-card__total {
+  display: flex;
+  gap: var(--ds-attached-card-gap);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ds-attached-card-gap) var(--ds-product-card-padding) var(--ds-product-card-padding);
+  border-top: 1px solid var(--ds-color-border-default);
+}
+
+.ds-attached-card__total .ds-attached-card__sign {
+  margin-left: calc((var(--ds-attached-card-image) - var(--ds-attached-card-sign)) / 2);
+}
+
+.ds-attached-card .ds-card-drawer__content {
+  border-bottom-right-radius: var(--ds-radius-4);
+  border-bottom-left-radius: var(--ds-radius-4);
+}

@@ -4,6 +4,7 @@ import { Icon, type IconName } from '../../atoms/Icon';
 import { Price } from '../../atoms/Price';
 import { Rating } from '../../atoms/Rating';
 import { Select, type SelectOption } from '../Select';
+import { CardDrawer } from './CardDrawer';
 import './ProductCard.css';
 
 export interface ProductCardProps {
@@ -79,7 +80,7 @@ export function ProductCard({
   return (
     <article
       aria-labelledby={titleId}
-      className={['ds-product-card', className].filter(Boolean).join(' ')}
+      className={['ds-product-card', 'ds-card-drawer-host', className].filter(Boolean).join(' ')}
       data-state={dataState}
     >
       <div className="ds-product-card__media">
@@ -118,22 +119,18 @@ export function ProductCard({
         <Price amount={price} oldAmount={oldPrice} currency={currency} size="medium" className="ds-product-card__price" />
       </div>
 
-      <div className="ds-product-card__drawer">
-        <div className="ds-product-card__drawer-inner">
-          <div className="ds-product-card__drawer-content">
-            <Button variant="primary" size="medium" icon={<Icon name="cart" size="small" />} onClick={onAddToCart}>
-              {addToCartLabel}
-            </Button>
-            <div className="ds-product-card__secondary">
-              <button type="button" className="ds-product-card__save" aria-pressed={saved} onClick={() => onSaveChange?.(!saved)}>
-                <Icon name={saved ? 'heart-filled' : 'heart'} size="small" />
-                <span>Save</span>
-              </button>
-              {actions}
-            </div>
-          </div>
+      <CardDrawer>
+        <Button variant="primary" size="medium" icon={<Icon name="cart" size="small" />} onClick={onAddToCart}>
+          {addToCartLabel}
+        </Button>
+        <div className="ds-product-card__secondary">
+          <button type="button" className="ds-product-card__save" aria-pressed={saved} onClick={() => onSaveChange?.(!saved)}>
+            <Icon name={saved ? 'heart-filled' : 'heart'} size="small" />
+            <span>Save</span>
+          </button>
+          {actions}
         </div>
-      </div>
+      </CardDrawer>
     </article>
   );
 }
