@@ -12,6 +12,9 @@
   --ds-focus-ring:
     0 0 0 2px var(--ds-color-background-surface),
     0 0 0 4px var(--ds-color-border-focus);
+
+  /* For items inside a panel, where an outer ring would be cut off. */
+  --ds-focus-ring-inset: inset 0 0 0 2px var(--ds-color-border-focus);
 }
 
 *,

@@ -128,5 +128,23 @@
       "$value": "{radius.full}",
       "$type": "dimension"
     }
+  },
+  "menu": {
+    "radius": {
+      "$value": "{radius.4}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{space.1}",
+      "$type": "dimension"
+    },
+    "item-height": {
+      "$value": "{size.32}",
+      "$type": "dimension"
+    },
+    "item-padding-x": {
+      "$value": "{space.3}",
+      "$type": "dimension"
+    }
   }
 }

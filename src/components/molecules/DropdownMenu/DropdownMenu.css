@@ -1,0 +1,10 @@
+/* Clears the browser popover box. The Menu inside draws the panel. */
+.ds-dropdown-menu {
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}

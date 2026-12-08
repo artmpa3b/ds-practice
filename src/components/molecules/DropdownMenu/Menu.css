@@ -1,0 +1,56 @@
+.ds-menu {
+  display: grid;
+  margin: 0;
+  padding: var(--ds-menu-padding);
+  list-style: none;
+  background: var(--ds-color-background-surface);
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-menu-radius);
+  box-shadow: var(--ds-shadow-elevation-2);
+}
+
+.ds-menu__item {
+  display: flex;
+  gap: var(--ds-space-2);
+  align-items: center;
+  width: 100%;
+  height: var(--ds-menu-item-height);
+  padding: 0 var(--ds-menu-item-padding-x);
+  font: var(--ds-typography-compact);
+  color: var(--ds-color-text-primary);
+  white-space: nowrap;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ds-menu-radius);
+  outline: none;
+  cursor: pointer;
+  transition: var(--ds-transition-interactive);
+}
+
+.ds-menu__icon {
+  color: var(--ds-color-icon-secondary);
+}
+
+/* Focus and hover share the highlight. The keyboard focus also gets the ring, so it is visible without colour. */
+.ds-menu__item:hover,
+.ds-menu__item:focus,
+.ds-menu__item[data-state='hover'],
+.ds-menu__item[data-state='focus'] {
+  background: var(--ds-color-background-ghost-hover);
+}
+
+.ds-menu__item:focus-visible,
+.ds-menu__item[data-state='focus'] {
+  box-shadow: var(--ds-focus-ring-inset);
+}
+
+.ds-menu__item[aria-disabled='true'] {
+  color: var(--ds-color-text-disabled);
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.ds-menu__item[aria-disabled='true'] .ds-menu__icon {
+  color: var(--ds-color-text-disabled);
+}
