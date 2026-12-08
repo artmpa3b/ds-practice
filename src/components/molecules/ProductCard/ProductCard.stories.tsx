@@ -1,17 +1,8 @@
 import { useState } from 'react';
 import { expect, fn, within } from 'storybook/test';
+import { cover } from '../../../../.storybook/fixtures';
 import preview from '../../../../.storybook/preview';
 import { ProductCard, type ProductCardProps } from './ProductCard';
-
-/** A plain cover drawn for the stories, so the repository holds no product art. */
-const cover = (from: string, to: string, text: string) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="200" viewBox="0 0 150 200">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs>
-      <rect width="150" height="200" fill="url(#g)"/>
-      <text x="75" y="106" fill="#fff" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle">${text}</text>
-    </svg>`,
-  )}`;
 
 const platforms = [
   { value: 'ps', label: 'For PlayStation' },

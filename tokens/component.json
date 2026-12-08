@@ -278,5 +278,15 @@
       "$value": "{space.3}",
       "$type": "dimension"
     }
+  },
+  "catalog": {
+    "gap": {
+      "$value": "{attached-card.hinge}",
+      "$type": "dimension"
+    },
+    "fade": {
+      "$value": "{size.64}",
+      "$type": "dimension"
+    }
   }
 }
