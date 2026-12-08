@@ -44,7 +44,8 @@ export interface ProductCardProps {
 
 /**
  * A product in a catalog grid. On hover or keyboard focus the card lifts and a drawer with the
- * buy actions opens below it, over the next row. Touch screens show the drawer all the time.
+ * buy actions opens at its bottom; the card grows, so the cards below it move down. Touch screens
+ * show the drawer all the time.
  */
 export function ProductCard({
   title,
@@ -118,20 +119,19 @@ export function ProductCard({
       </div>
 
       <div className="ds-product-card__drawer">
-        <Button variant="primary" size="medium" icon={<Icon name="cart" size="small" />} onClick={onAddToCart}>
-          {addToCartLabel}
-        </Button>
-        <div className="ds-product-card__secondary">
-          <button
-            type="button"
-            className="ds-product-card__save"
-            aria-pressed={saved}
-            onClick={() => onSaveChange?.(!saved)}
-          >
-            <Icon name={saved ? 'heart-filled' : 'heart'} size="small" />
-            <span>Save</span>
-          </button>
-          {actions}
+        <div className="ds-product-card__drawer-inner">
+          <div className="ds-product-card__drawer-content">
+            <Button variant="primary" size="medium" icon={<Icon name="cart" size="small" />} onClick={onAddToCart}>
+              {addToCartLabel}
+            </Button>
+            <div className="ds-product-card__secondary">
+              <button type="button" className="ds-product-card__save" aria-pressed={saved} onClick={() => onSaveChange?.(!saved)}>
+                <Icon name={saved ? 'heart-filled' : 'heart'} size="small" />
+                <span>Save</span>
+              </button>
+              {actions}
+            </div>
+          </div>
         </div>
       </div>
     </article>

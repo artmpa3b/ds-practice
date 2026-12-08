@@ -47,7 +47,7 @@ const meta = preview.meta({
       parameters.fullGrid ? (
         <Story />
       ) : (
-        <div style={{ width: 240, paddingBottom: 140 }}>
+        <div style={{ width: 240 }}>
           <Story />
         </div>
       ),
@@ -118,25 +118,24 @@ const grid = [
 ];
 
 /**
- * A catalog grid on the page background. Hover a card in the first row: the drawer covers the
- * card below it and the grid does not move.
+ * A catalog in columns on the page background, as in the mockups. Hover a card: it grows, and the
+ * cards below it in the same column move down and keep their gap. The other columns do not move.
  */
 export const Grid = meta.story({
   parameters: { controls: { disable: true }, fullGrid: true },
   globals: { backgrounds: { value: 'page' } },
-  decorators: [
-    (Story) => (
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 220px)', gap: 16, paddingBottom: 140 }}>
-        <Story />
-      </div>
-    ),
-  ],
   render: () => (
-    <>
-      {[...grid, ...grid].map((p, i) => (
-        <ProductCard key={i} {...p} href={`#product-${i}`} data-state={i === 1 ? 'hover' : undefined} />
+    <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+      {[0, 1, 2, 3].map((column) => (
+        <div key={column} style={{ display: 'grid', flex: '0 0 220px', gap: 16 }}>
+          {[0, 1].map((row) => {
+            const p = grid[(column + row) % grid.length];
+
+            return <ProductCard key={row} {...p} href={`#product-${column}-${row}`} />;
+          })}
+        </div>
       ))}
-    </>
+    </div>
   ),
   play: async ({ canvasElement }) => {
     const cards = within(canvasElement).getAllByRole('article');

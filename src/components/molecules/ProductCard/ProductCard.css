@@ -5,6 +5,7 @@
   min-width: 0;
   color: var(--ds-color-text-primary);
   background: var(--ds-color-background-surface);
+  overflow: clip;
   border-radius: var(--ds-radius-4);
   transition: box-shadow var(--ds-motion-interactive) var(--ds-motion-ease);
 }
@@ -94,42 +95,40 @@
   justify-self: stretch;
 }
 
-/* Open: the card lifts and the drawer hangs below it, over the next row, so the grid does not move. */
+/* The drawer is part of the card. Opening it makes the card taller, so the cards below move down and keep their gap. */
 .ds-product-card__drawer {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  left: 0;
-  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--ds-motion-interactive) var(--ds-motion-ease),
+    visibility var(--ds-motion-interactive) var(--ds-motion-ease);
+}
+
+.ds-product-card__drawer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ds-product-card__drawer-content {
   display: grid;
   gap: var(--ds-space-3);
   padding: var(--ds-product-card-padding);
   color: var(--ds-color-text-on-panel);
   background: var(--ds-color-background-panel);
-  border-bottom-right-radius: var(--ds-radius-4);
-  border-bottom-left-radius: var(--ds-radius-4);
-  box-shadow: var(--ds-shadow-elevation-3);
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity var(--ds-motion-interactive) var(--ds-motion-ease),
-    visibility var(--ds-motion-interactive) var(--ds-motion-ease);
 }
 
 .ds-product-card:hover,
 .ds-product-card:focus-within,
 .ds-product-card[data-state='hover'] {
-  z-index: 1;
-  border-bottom-right-radius: 0;
-  border-bottom-left-radius: 0;
   box-shadow: var(--ds-shadow-elevation-3);
 }
 
 .ds-product-card:hover .ds-product-card__drawer,
 .ds-product-card:focus-within .ds-product-card__drawer,
 .ds-product-card[data-state='hover'] .ds-product-card__drawer {
+  grid-template-rows: 1fr;
   visibility: visible;
-  opacity: 1;
 }
 
 .ds-product-card__secondary {
@@ -167,12 +166,10 @@
   outline-offset: 0;
 }
 
-/* Touch screens have no hover, so the drawer is part of the card. */
+/* Touch screens have no hover, so the drawer stays open. */
 @media (hover: none) {
   .ds-product-card__drawer {
-    position: static;
+    grid-template-rows: 1fr;
     visibility: visible;
-    opacity: 1;
-    box-shadow: none;
   }
 }
