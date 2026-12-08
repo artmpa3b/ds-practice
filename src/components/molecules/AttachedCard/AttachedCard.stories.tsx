@@ -1,17 +1,8 @@
 import { expect, fn } from 'storybook/test';
+import { cover as picture } from '../../../../.storybook/fixtures';
 import preview from '../../../../.storybook/preview';
 import { ProductCard } from '../ProductCard';
 import { AttachedCard, type AttachedItem } from './AttachedCard';
-
-/** Plain pictures drawn for the stories, so the repository holds no product art. */
-const picture = (from: string, to: string, text: string, w = 150, h = 200) =>
-  `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs>
-      <rect width="${w}" height="${h}" rx="8" fill="url(#g)"/>
-      <text x="${w / 2}" y="${h / 2 + 7}" fill="#fff" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle">${text}</text>
-    </svg>`,
-  )}`;
 
 const joystick: AttachedItem = {
   title: 'Pilot S300',
