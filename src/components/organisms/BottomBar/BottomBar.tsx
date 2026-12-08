@@ -43,32 +43,34 @@ export function BottomBar({
 }: BottomBarProps) {
   return (
     <div role="region" aria-label={label} className={['ds-bottom-bar', className].filter(Boolean).join(' ')}>
-      <ul className="ds-bottom-bar__list">
-        {items.map((item) => (
-          <li key={item.id} className="ds-bottom-bar__item">
-            <button
-              type="button"
-              className="ds-bottom-bar__button"
-              aria-expanded={item.expanded}
-              aria-controls={item.controls}
-              data-state={item['data-state']}
-              onClick={() => onItemClick(item.id)}
-            >
-              <Icon name={item.icon} size="medium" />
-              <span>{item.label}</span>
-              {item.count !== undefined && <span className="ds-bottom-bar__count">({item.count})</span>}
-              {item.expanded !== undefined && (
-                <Icon name={item.expanded ? 'chevron-down' : 'chevron-up'} size="small" className="ds-bottom-bar__caret" />
-              )}
-            </button>
-          </li>
-        ))}
-      </ul>
-      {onBackToTop && (
-        <button type="button" className="ds-bottom-bar__top" aria-label={backToTopLabel} onClick={onBackToTop}>
-          <Icon name="arrow-up" size="medium" />
-        </button>
-      )}
+      <div className="ds-bottom-bar__inner">
+        <ul className="ds-bottom-bar__list">
+          {items.map((item) => (
+            <li key={item.id} className="ds-bottom-bar__item">
+              <button
+                type="button"
+                className="ds-bottom-bar__button"
+                aria-expanded={item.expanded}
+                aria-controls={item.controls}
+                data-state={item['data-state']}
+                onClick={() => onItemClick(item.id)}
+              >
+                <Icon name={item.icon} size="medium" />
+                <span>{item.label}</span>
+                {item.count !== undefined && <span className="ds-bottom-bar__count">({item.count})</span>}
+                {item.expanded !== undefined && (
+                  <Icon name={item.expanded ? 'chevron-down' : 'chevron-up'} size="small" className="ds-bottom-bar__caret" />
+                )}
+              </button>
+            </li>
+          ))}
+        </ul>
+        {onBackToTop && (
+          <button type="button" className="ds-bottom-bar__top" aria-label={backToTopLabel} onClick={onBackToTop}>
+            <Icon name="arrow-up" size="medium" />
+          </button>
+        )}
+      </div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { BottomBar, type BottomBarItem } from './BottomBar';
 const meta = preview.meta({
   component: BottomBar,
   tags: ['autodocs'],
+  parameters: { bleed: true },
   args: {
     items: [
       { id: 'viewed', label: 'Viewed', icon: 'eye', count: 15, expanded: false, controls: 'viewed-panel' },

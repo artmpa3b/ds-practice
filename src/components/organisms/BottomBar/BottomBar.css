@@ -2,10 +2,17 @@
   position: sticky;
   bottom: 0;
   z-index: 1;
-  display: flex;
   min-width: 0;
   color: var(--ds-color-text-on-neutral);
   background: var(--ds-color-background-neutral);
+}
+
+/* The bar fills the window; its items keep to the page grid. */
+.ds-bottom-bar__inner {
+  display: flex;
+  max-width: var(--ds-layout-content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--ds-layout-page-padding);
 }
 
 .ds-bottom-bar__list {
