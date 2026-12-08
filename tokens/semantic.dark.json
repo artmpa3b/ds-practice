@@ -138,6 +138,10 @@
       "secondary": {
         "$value": "{color.text.secondary}",
         "$type": "color"
+      },
+      "rating": {
+        "$value": "{color.yellow.500}",
+        "$type": "color"
       }
     }
   },

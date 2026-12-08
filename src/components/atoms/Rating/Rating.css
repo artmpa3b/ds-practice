@@ -1,0 +1,14 @@
+.ds-rating {
+  display: inline-flex;
+  gap: var(--ds-space-1);
+  align-items: center;
+  color: var(--ds-color-icon-secondary);
+}
+
+.ds-rating--small {
+  gap: 0;
+}
+
+.ds-rating__star--filled {
+  color: var(--ds-color-icon-rating);
+}

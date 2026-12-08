@@ -1,0 +1,48 @@
+.ds-price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1) var(--ds-space-3);
+  align-items: baseline;
+  color: var(--ds-color-text-primary);
+}
+
+.ds-price__current,
+.ds-price__old {
+  display: inline-flex;
+  gap: var(--ds-space-1);
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.ds-price__currency {
+  font-weight: var(--ds-font-weight-regular);
+}
+
+.ds-price__old {
+  font-weight: var(--ds-font-weight-regular);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-price--small .ds-price__current {
+  font: var(--ds-typography-compact-bold);
+}
+
+.ds-price--small .ds-price__old {
+  font: var(--ds-typography-caption);
+}
+
+.ds-price--medium .ds-price__current {
+  font: var(--ds-typography-h3);
+}
+
+.ds-price--medium .ds-price__old {
+  font: var(--ds-typography-compact);
+}
+
+.ds-price--large .ds-price__current {
+  font: var(--ds-typography-h1);
+}
+
+.ds-price--large .ds-price__old {
+  font: var(--ds-typography-body);
+}

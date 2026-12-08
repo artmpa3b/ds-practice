@@ -83,6 +83,16 @@
       "$type": "dimension"
     }
   },
+  "radio": {
+    "size": {
+      "$value": "{size.20}",
+      "$type": "dimension"
+    },
+    "dot": {
+      "$value": "{space.2}",
+      "$type": "dimension"
+    }
+  },
   "badge": {
     "height": {
       "$value": "{size.20}",

@@ -47,3 +47,10 @@
   font: var(--ds-typography-caption);
   color: var(--ds-color-text-secondary);
 }
+
+/* A plain vertical list of examples. */
+.sb-stack {
+  display: grid;
+  gap: var(--ds-space-4);
+  justify-items: start;
+}
